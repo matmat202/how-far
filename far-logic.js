@@ -230,6 +230,25 @@ export function flightMin(km, bearing = 0, latA = 0, latB = 0) {
   return Math.round((45 + cruise - wind) / 5) * 5;
 }
 
+// The longest nonstop any airline schedules: New York-Singapore, 15,349 km (Wikipedia's
+// "Longest flights", non-stop table, read 2026-11-14: research/routes.json; Newark-Singapore
+// 15,344, then Auckland-Doha 14,535). Past it the time is still the time in the air, but the
+// trip takes a stop, so the card must not say "nonstop": Madrid-Wellington and London-Sydney
+// did. A town's centre can lie up to 60 km from the airport serving it (build.py's airport
+// rule), so the bar stands 2 x 60 km above the route itself.
+export const LONGEST_NONSTOP = { km: 15349, from: 'New York', to: 'Singapore' };
+export const nonstop = (km) => km <= LONGEST_NONSTOP.km + 120;
+export function flyWords(f, back, km) {
+  if (f == null) return 'under 100 km, to time a flight';
+  if (!nonstop(km)) {
+    const L = LONGEST_NONSTOP;
+    return `of flying, with a stop: no airline flies this far nonstop (the longest, ${L.from}–${L.to}, is ${dist(L.km).km})`
+      + (Math.abs(back - f) >= 15 ? ` · ${hm(back)} coming back` : '');
+  }
+  return back - f >= 15 ? `scheduled, nonstop · ${hm(back)} coming back, against the wind`
+    : f - back >= 15 ? `scheduled, nonstop, into the wind · ${hm(back)} coming back` : 'scheduled, nonstop';
+}
+
 // How much farther a real airliner flies than the great circle, in km: the median of 5,948
 // US flights traced by ADS-B on 2025-10-01 and 2025-11-01 (projects/flight-detour), joined
 // linearly between the median distance of each band and flat below the first. About three

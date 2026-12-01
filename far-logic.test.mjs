@@ -587,5 +587,25 @@ ok('flown extra never falls as the trip gets longer',
   eq('link: empty is null', L.placeForLink(shipped.places, null, aliases), null);
 }
 
+// --- the longest nonstop -----------------------------------------------------------------
+// The bar is a fact about the world, so it is checked against the route list it came from
+// (research/routes.json, Wikipedia's current non-stop tables) rather than restated.
+{
+  const routes = JSON.parse(readFileSync(here('../research/routes.json'), 'utf8'));
+  const top = routes.reduce((x, r) => (r.km > x.km ? r : x));
+  eq('the longest nonstop is the longest in the route list', [L.LONGEST_NONSTOP.km, /JFK/.test(top.from) && top.to === 'Singapore'], [top.km, true]);
+  eq('nonstop: 120 km of airport slack past it, and no more', [15349, 15469, 15469.1, 19854].map(L.nonstop), [true, true, false, false]);
+  ok('every listed nonstop route stays nonstop', routes.every((r) => L.nonstop(L.measure(pt(...r.fromLL), pt(...r.toLL)).km)));
+  const sin = pt(1.28967, 103.85007), nyc = pt(40.71427, -74.00597), mad = pt(40.4165, -3.70256), wlg = pt(-41.28664, 174.77557), lon = pt(51.50853, -0.12574), syd = pt(-33.86785, 151.20732);
+  eq('town to town: Singapore-New York is nonstop, Madrid-Wellington and London-Sydney are not',
+    [[sin, nyc], [mad, wlg], [lon, syd]].map(([a, b]) => L.nonstop(L.measure(a, b).km)), [true, false, false]);
+  const far = 'of flying, with a stop: no airline flies this far nonstop (the longest, New York–Singapore, is 15,349 km)';
+  eq('fly words: too close, still air, both winds', [L.flyWords(null, null, 50), L.flyWords(600, 605, 8000), L.flyWords(600, 615, 8000), L.flyWords(615, 600, 8000)],
+    ['under 100 km, to time a flight', 'scheduled, nonstop', 'scheduled, nonstop · 10 h 15 min coming back, against the wind', 'scheduled, nonstop, into the wind · 10 h coming back']);
+  eq('fly words: past the longest nonstop, a stop, and the way back either way', [L.flyWords(1340, 1345, 19854), L.flyWords(1340, 1450, 19854), L.flyWords(1450, 1340, 15470)],
+    [far, far + ' · 24 h 10 min coming back', far + ' · 22 h 20 min coming back']);
+  eq('fly words: at the bar it is still nonstop', L.flyWords(1100, 1100, 15469), 'scheduled, nonstop');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
