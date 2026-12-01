@@ -28,8 +28,11 @@ near('due south down a meridian', L.measure(pt(40, 5), pt(-10, 5)).bearing, 180,
 near('sphere: a quarter circumference', L.sphere(pt(0, 0), pt(0, 90)).km, (Math.PI / 2) * L.R_KM, 1e-9);
 
 // --- every pair against GeographicLib ---------------------------------------------------
-// The repo keeps facts in test/; the published copy has them in test/ beside this file.
-const facts = JSON.parse(readFileSync(here(existsSync(here('../test/facts.json')) ? '../test/facts.json' : 'test/facts.json'), 'utf8'));
+// The repo keeps facts in ../test/; the published copy has them in ./test/ beside this file.
+// ./test/ is tried FIRST: a worktree's .publish is a symlink into the main checkout, so
+// ../test/ there is the MAIN tree's copy and the staged suite would grade a shipped file
+// against facts it is not shipping (shaken, 2026-12-01: 329/329 on a gutted staged fixture).
+const facts = JSON.parse(readFileSync(here(existsSync(here('test/facts.json')) ? 'test/facts.json' : '../test/facts.json'), 'utf8'));
 const shipped = existsSync(here('data/places.json')) ? JSON.parse(readFileSync(here('data/places.json'), 'utf8')) : null;
 ok('shipped places exist', !!shipped);
 const find = (label) => { const p = L.placeByLabel(shipped.places, label); return p && L.toPlace(p, shipped.zones); };
@@ -205,7 +208,7 @@ eq('no wind flying due north', L.flightMin(4000, 0, 40, 40), 340);
 
 // --- against the timetable: every US route BTS scheduled in August 2025 -----------------
 // test/flights.json is the median scheduled gate-to-gate time of each route (see its source).
-const fl = JSON.parse(readFileSync(here(existsSync(here('../test/flights.json')) ? '../test/flights.json' : 'test/flights.json'), 'utf8'));
+const fl = JSON.parse(readFileSync(here(existsSync(here('test/flights.json')) ? 'test/flights.json' : '../test/flights.json'), 'utf8'));
 const legs = fl.routes.map(([o, d, sched]) => {
   const a = pt(...fl.airports[o]), b = pt(...fl.airports[d]), m = L.measure(a, b);
   return { o, d, km: m.km, east: Math.sin(m.bearing * Math.PI / 180), err: L.flightMin(m.km, m.bearing, a.lat, b.lat) - sched };
@@ -498,7 +501,7 @@ ok('flown extra never falls as the trip gets longer',
     'Winds at cruising height right now: A to B flies 3 min slower than in still air, and the way back 3 min faster than in still air.');
   // Against reality: each day of August 2025, the page's own legs and model vs the median BTS
   // air time (test/wind-days.json). Nothing here is fitted, so the slope is a test of the model.
-  const days = JSON.parse(readFileSync(here(existsSync(here('../test/wind-days.json')) ? '../test/wind-days.json' : 'test/wind-days.json'), 'utf8'));
+  const days = JSON.parse(readFileSync(here(existsSync(here('test/wind-days.json')) ? 'test/wind-days.json' : '../test/wind-days.json'), 'utf8'));
   const stat = (r) => {
     const g = L.windLegs(r.a, r.b), x = r.rows.map((d) => L.windMinutes(r.km, g, d.winds.map(([speed, from]) => ({ speed, from })))), y = r.rows.map((d) => d.air);
     const mx = x.reduce((s, v) => s + v, 0) / x.length, my = y.reduce((s, v) => s + v, 0) / y.length;
@@ -591,7 +594,11 @@ ok('flown extra never falls as the trip gets longer',
 // The bar is a fact about the world, so it is checked against the route list it came from
 // (research/routes.json, Wikipedia's current non-stop tables) rather than restated.
 {
-  const routes = JSON.parse(readFileSync(here('../research/routes.json'), 'utf8'));
+  // ./research/ first, for the same reason as ./test/ above: a worktree's .publish is a
+  // symlink into the main checkout. publish.sh stages research/routes.json beside this file.
+  const routesFile = ['research/routes.json', '../research/routes.json'].map((r) => here(r)).find(existsSync);
+  ok('research/routes.json is readable', !!routesFile);
+  const routes = JSON.parse(readFileSync(routesFile, 'utf8'));
   const top = routes.reduce((x, r) => (r.km > x.km ? r : x));
   eq('the longest nonstop is the longest in the route list', [L.LONGEST_NONSTOP.km, /JFK/.test(top.from) && top.to === 'Singapore'], [top.km, true]);
   eq('nonstop: 120 km of airport slack past it, and no more', [15349, 15469, 15469.1, 19854].map(L.nonstop), [true, true, false, false]);

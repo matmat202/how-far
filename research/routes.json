@@ -1,0 +1,1978 @@
+[
+ {
+  "src": "nonstop-top30",
+  "from": "New York\u2013JFK",
+  "to": "Singapore",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Changi Airport",
+  "dist": "15,349 km (9,537 mi; 8,288 nmi)",
+  "dur": "18:55",
+  "km": 15349,
+  "min": 1135,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Newark",
+  "to": "Singapore",
+  "fromPage": "Newark Liberty International Airport",
+  "toPage": "Changi Airport",
+  "dist": "15,344 km (9,534 mi; 8,285 nmi)",
+  "dur": "19:10",
+  "km": 15344,
+  "min": 1150,
+  "fromLL": [
+   40.6925,
+   -74.16861111
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Auckland",
+  "to": "Doha",
+  "fromPage": "Auckland Airport",
+  "toPage": "Hamad International Airport",
+  "dist": "14,535 km (9,032 mi; 7,848 nmi)",
+  "dur": "17:10",
+  "km": 14535,
+  "min": 1030,
+  "fromLL": [
+   -37.00805556,
+   174.79166667
+  ],
+  "toLL": [
+   25.27305556,
+   51.60805556
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Perth",
+  "to": "London\u2013Heathrow",
+  "fromPage": "Perth Airport",
+  "toPage": "Heathrow Airport",
+  "dist": "14,499 km (9,009 mi; 7,829 nmi)",
+  "dur": "17:30",
+  "km": 14499,
+  "min": 1050,
+  "fromLL": [
+   -31.94,
+   115.965
+  ],
+  "toLL": [
+   51.4775,
+   -0.46138889
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dallas/Fort Worth",
+  "to": "Melbourne",
+  "fromPage": "Dallas Fort Worth International Airport",
+  "toPage": "Melbourne Airport",
+  "dist": "14,472 km (8,992 mi; 7,814 nmi)",
+  "dur": "17:40",
+  "km": 14472,
+  "min": 1060,
+  "fromLL": [
+   32.89694444,
+   -97.03805556
+  ],
+  "toLL": [
+   -37.67333333,
+   144.84333333
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Perth",
+  "to": "Paris\u2013Charles de Gaulle",
+  "fromPage": "Perth Airport",
+  "toPage": "Charles de Gaulle Airport",
+  "dist": "14,264 km (8,863 mi; 7,702 nmi)",
+  "dur": "17:10",
+  "km": 14264,
+  "min": 1030,
+  "fromLL": [
+   -31.94,
+   115.965
+  ],
+  "toLL": [
+   49.00972222,
+   2.54777778
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "New York\u2013JFK",
+  "to": "Auckland",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Auckland Airport",
+  "dist": "14,207 km (8,828 mi; 7,671 nmi)",
+  "dur": "17:50[154]",
+  "km": 14207,
+  "min": 1070,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   -37.00805556,
+   174.79166667
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "New York\u2013JFK",
+  "to": "Auckland",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Auckland Airport",
+  "dist": "14,207 km (8,828 mi; 7,671 nmi)",
+  "dur": "17:50[154]",
+  "km": 14207,
+  "min": 1070,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   -37.00805556,
+   174.79166667
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Auckland",
+  "to": "Dubai\u2013International",
+  "fromPage": "Auckland Airport",
+  "toPage": "Dubai International Airport",
+  "dist": "14,200 km (8,823 mi; 7,667 nmi)",
+  "dur": "17:25",
+  "km": 14200,
+  "min": 1045,
+  "fromLL": [
+   -37.00805556,
+   174.79166667
+  ],
+  "toLL": [
+   25.25277778,
+   55.36444444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Shenzhen",
+  "to": "Mexico City\u2013Benito Ju\u00e1rez",
+  "fromPage": "Shenzhen Bao'an International Airport",
+  "toPage": "Mexico City International Airport",
+  "dist": "14,147 km (8,791 mi; 7,639 nmi)",
+  "dur": "14:55[158]",
+  "km": 14147,
+  "min": 895,
+  "fromLL": [
+   22.63944444,
+   113.81083333
+  ],
+  "toLL": [
+   19.43611111,
+   -99.07194444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Los Angeles",
+  "to": "Singapore",
+  "fromPage": "Los Angeles International Airport",
+  "toPage": "Changi Airport",
+  "dist": "14,114 km (8,770 mi; 7,621 nmi)",
+  "dur": "17:50",
+  "km": 14114,
+  "min": 1070,
+  "fromLL": [
+   33.9425,
+   -118.40805556
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Houston\u2013Intercontinental",
+  "to": "Sydney\u2013Kingsford Smith",
+  "fromPage": "George Bush Intercontinental Airport",
+  "toPage": "Sydney Airport",
+  "dist": "13,834 km (8,596 mi; 7,470 nmi)",
+  "dur": "17:30",
+  "km": 13834,
+  "min": 1050,
+  "fromLL": [
+   29.98444444,
+   -95.34138889
+  ],
+  "toLL": [
+   -33.94611111,
+   151.17722222
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dallas/Fort Worth",
+  "to": "Sydney\u2013Kingsford Smith",
+  "fromPage": "Dallas Fort Worth International Airport",
+  "toPage": "Sydney Airport",
+  "dist": "13,804 km (8,577 mi; 7,454 nmi)",
+  "dur": "17:00",
+  "km": 13804,
+  "min": 1020,
+  "fromLL": [
+   32.89694444,
+   -97.03805556
+  ],
+  "toLL": [
+   -33.94611111,
+   151.17722222
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "New York\u2013JFK",
+  "to": "Manila",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Ninoy Aquino International Airport",
+  "dist": "13,712 km (8,520 mi; 7,404 nmi)",
+  "dur": "16:40",
+  "km": 13712,
+  "min": 1000,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   14.50833333,
+   121.01972222
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "San Francisco",
+  "to": "Singapore",
+  "fromPage": "San Francisco International Airport",
+  "toPage": "Changi Airport",
+  "dist": "13,593 km (8,446 mi; 7,340 nmi)",
+  "dur": "17:10",
+  "km": 13593,
+  "min": 1030,
+  "fromLL": [
+   37.61888889,
+   -122.375
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "San Francisco",
+  "to": "Singapore",
+  "fromPage": "San Francisco International Airport",
+  "toPage": "Changi Airport",
+  "dist": "13,593 km (8,446 mi; 7,340 nmi)",
+  "dur": "17:10",
+  "km": 13593,
+  "min": 1030,
+  "fromLL": [
+   37.61888889,
+   -122.375
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Johannesburg\u2013O. R. Tambo",
+  "to": "Atlanta",
+  "fromPage": "O. R. Tambo International Airport",
+  "toPage": "Hartsfield\u2013Jackson Atlanta International Airport",
+  "dist": "13,983 km (8,689 mi; 7,550 nmi)",
+  "dur": "16:50",
+  "km": 13983,
+  "min": 1010,
+  "fromLL": [
+   -26.13333333,
+   28.25
+  ],
+  "toLL": [
+   33.63666667,
+   -84.42805556
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dubai\u2013International",
+  "to": "Los Angeles",
+  "fromPage": "Dubai International Airport",
+  "toPage": "Los Angeles",
+  "dist": "13,420 km (8,339 mi; 7,246 nmi)",
+  "dur": "16:20",
+  "km": 13420,
+  "min": 980,
+  "fromLL": [
+   25.25277778,
+   55.36444444
+  ],
+  "toLL": [
+   34.05,
+   -118.25
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Jeddah",
+  "to": "Los Angeles",
+  "fromPage": "King Abdulaziz International Airport",
+  "toPage": "Los Angeles",
+  "dist": "13,409 km (8,332 mi; 7,240 nmi)",
+  "dur": "16:10",
+  "km": 13409,
+  "min": 970,
+  "fromLL": [
+   21.67944444,
+   39.15666667
+  ],
+  "toLL": [
+   34.05,
+   -118.25
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Doha",
+  "to": "Los Angeles",
+  "fromPage": "Hamad International Airport",
+  "toPage": "Los Angeles",
+  "dist": "13,367 km (8,306 mi; 7,218 nmi)",
+  "dur": "16:00",
+  "km": 13367,
+  "min": 960,
+  "fromLL": [
+   25.27305556,
+   51.60805556
+  ],
+  "toLL": [
+   34.05,
+   -118.25
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dallas/Fort Worth",
+  "to": "Brisbane",
+  "fromPage": "Dallas Fort Worth International Airport",
+  "toPage": "Brisbane Airport",
+  "dist": "13,363 km (8,303 mi; 7,215 nmi)",
+  "dur": "17:15[168]",
+  "km": 13363,
+  "min": 1035,
+  "fromLL": [
+   32.89694444,
+   -97.03805556
+  ],
+  "toLL": [
+   -27.38333333,
+   153.11833333
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Perth",
+  "to": "Rome\u2013Fiumicino",
+  "fromPage": "Perth Airport",
+  "toPage": "Rome Fiumicino Airport",
+  "dist": "13,354 km (8,298 mi; 7,211 nmi)",
+  "dur": "16:40",
+  "km": 13354,
+  "min": 1000,
+  "fromLL": [
+   -31.94,
+   115.965
+  ],
+  "toLL": [
+   41.80027778,
+   12.23888889
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Doha",
+  "to": "Bogota",
+  "fromPage": "Hamad International Airport",
+  "toPage": "El Dorado International Airport",
+  "dist": "13,295 km (8,261 mi; 7,179 nmi)",
+  "dur": "16:35",
+  "km": 13295,
+  "min": 995,
+  "fromLL": [
+   25.27305556,
+   51.60805556
+  ],
+  "toLL": [
+   4.70138889,
+   -74.14694444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Toronto\u2013Pearson",
+  "to": "Manila",
+  "fromPage": "Toronto Pearson International Airport",
+  "toPage": "Ninoy Aquino International Airport",
+  "dist": "13,230 km (8,221 mi; 7,144 nmi)",
+  "dur": "16:15",
+  "km": 13230,
+  "min": 975,
+  "fromLL": [
+   43.67611111,
+   -79.63055556
+  ],
+  "toLL": [
+   14.50833333,
+   121.01972222
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dubai\u2013International",
+  "to": "Houston\u2013Intercontinental",
+  "fromPage": "Dubai International Airport",
+  "toPage": "George Bush Intercontinental Airport",
+  "dist": "13,144 km (8,167 mi; 7,097 nmi)",
+  "dur": "16:20",
+  "km": 13144,
+  "min": 980,
+  "fromLL": [
+   25.25277778,
+   55.36444444
+  ],
+  "toLL": [
+   29.98444444,
+   -95.34138889
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Chicago\u2013O'Hare",
+  "to": "Manila",
+  "fromPage": "O'Hare International Airport",
+  "toPage": "Ninoy Aquino International Airport",
+  "dist": "13,087 km (8,132 mi; 7,066 nmi)",
+  "dur": "16:40",
+  "km": 13087,
+  "min": 1000,
+  "fromLL": [
+   41.97861111,
+   -87.90472222
+  ],
+  "toLL": [
+   14.50833333,
+   121.01972222
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Cape Town",
+  "to": "Atlanta",
+  "fromPage": "Cape Town International Airport",
+  "toPage": "Hartsfield\u2013Jackson Atlanta International Airport",
+  "dist": "13,084 km (8,130 mi; 7,065 nmi)",
+  "dur": "16:20",
+  "km": 13084,
+  "min": 980,
+  "fromLL": [
+   -33.96944444,
+   18.59722222
+  ],
+  "toLL": [
+   33.63666667,
+   -84.42805556
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dallas/Fort Worth",
+  "to": "Hong Kong",
+  "fromPage": "Dallas Fort Worth International Airport",
+  "toPage": "Hong Kong International Airport",
+  "dist": "13,072 km (8,123 mi; 7,058 nmi)",
+  "dur": "17:15[176]",
+  "km": 13072,
+  "min": 1035,
+  "fromLL": [
+   32.89694444,
+   -97.03805556
+  ],
+  "toLL": [
+   22.30888889,
+   113.91444444
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Dubai\u2013International",
+  "to": "San Francisco",
+  "fromPage": "Dubai International Airport",
+  "toPage": "San Francisco International Airport",
+  "dist": "13,041 km (8,103 mi; 7,042 nmi)",
+  "dur": "16:55",
+  "km": 13041,
+  "min": 1015,
+  "fromLL": [
+   25.25277778,
+   55.36444444
+  ],
+  "toLL": [
+   37.61888889,
+   -122.375
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "Doha",
+  "to": "San Francisco",
+  "fromPage": "Hamad International Airport",
+  "toPage": "San Francisco International Airport",
+  "dist": "13,014 km (8,087 mi; 7,027 nmi)",
+  "dur": "15:30",
+  "km": 13014,
+  "min": 930,
+  "fromLL": [
+   25.27305556,
+   51.60805556
+  ],
+  "toLL": [
+   37.61888889,
+   -122.375
+  ]
+ },
+ {
+  "src": "nonstop-top30",
+  "from": "New York\u2013JFK",
+  "to": "Hong Kong",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Hong Kong International Airport",
+  "dist": "12,990 km (8,072 mi; 7,014 nmi)",
+  "dur": "16:10",
+  "km": 12990,
+  "min": 970,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   22.30888889,
+   113.91444444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Austin",
+  "to": "Seattle/Tacoma",
+  "fromPage": "Austin\u2013Bergstrom International Airport",
+  "toPage": "Seattle\u2013Tacoma International Airport",
+  "dist": "2,849 km (1,770 mi; 1,538 nmi)",
+  "dur": "4:52",
+  "km": 2849,
+  "min": 292,
+  "fromLL": [
+   30.19444444,
+   -97.67
+  ],
+  "toLL": [
+   47.44888889,
+   -122.30944444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Tallinn",
+  "to": "Tenerife South",
+  "fromPage": "Tallinn Airport",
+  "toPage": "Tenerife South Airport",
+  "dist": "4,689 km (2,914 mi; 2,532 nmi)",
+  "dur": "6:50",
+  "km": 4689,
+  "min": 410,
+  "fromLL": [
+   59.41333333,
+   24.8325
+  ],
+  "toLL": [
+   28.04444444,
+   -16.5725
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Mashhad",
+  "to": "Istanbul",
+  "fromPage": "Mashhad International Airport",
+  "toPage": "Istanbul Airport",
+  "dist": "2,729 km (1,696 mi; 1,474 nmi)",
+  "dur": "3:30",
+  "km": 2729,
+  "min": 210,
+  "fromLL": [
+   36.235,
+   59.64083333
+  ],
+  "toLL": [
+   41.26222222,
+   28.72777778
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Tehran\u2013Imam Khomeini",
+  "to": "Kuala Lumpur\u2013International",
+  "fromPage": "Imam Khomeini International Airport",
+  "toPage": "Kuala Lumpur International Airport",
+  "dist": "6,334 km (3,936 mi; 3,420 nmi)",
+  "dur": "8:00",
+  "km": 6334,
+  "min": 480,
+  "fromLL": [
+   35.41611111,
+   51.15222222
+  ],
+  "toLL": [
+   2.74333333,
+   101.69805556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Paris\u2013Charles de Gaulle",
+  "to": "Lisbon",
+  "fromPage": "Charles de Gaulle Airport",
+  "toPage": "Lisbon Airport",
+  "dist": "1,460 km (907 mi; 788 nmi)",
+  "dur": "2:35",
+  "km": 1460,
+  "min": 155,
+  "fromLL": [
+   49.00972222,
+   2.54777778
+  ],
+  "toLL": [
+   38.77416667,
+   -9.13416667
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Irkutsk",
+  "to": "St Petersburg",
+  "fromPage": "Irkutsk Airport",
+  "toPage": "Pulkovo Airport",
+  "dist": "4,446 km (2,763 mi; 2,401 nmi)",
+  "dur": "6:30",
+  "km": 4446,
+  "min": 390,
+  "fromLL": [
+   52.26805556,
+   104.38888889
+  ],
+  "toLL": [
+   59.80027778,
+   30.2625
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Guangzhou",
+  "to": "\u00dcr\u00fcmqi",
+  "fromPage": "Guangzhou Baiyun International Airport",
+  "toPage": "\u00dcr\u00fcmqi Diwopu International Airport",
+  "dist": "3,278 km (2,037 mi; 1,770 nmi)",
+  "dur": "5:30",
+  "km": 3278,
+  "min": 330,
+  "fromLL": [
+   23.3925,
+   113.29888889
+  ],
+  "toLL": [
+   43.90722222,
+   87.47416667
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "S\u00e3o Paulo\u2013Guarulhos",
+  "to": "Bogot\u00e1",
+  "fromPage": "S\u00e3o Paulo/Guarulhos International Airport",
+  "toPage": "El Dorado International Airport",
+  "dist": "4,326 km (2,688 mi; 2,336 nmi)",
+  "dur": "6:10",
+  "km": 4326,
+  "min": 370,
+  "fromLL": [
+   -23.43555556,
+   -46.47305556
+  ],
+  "toLL": [
+   4.70138889,
+   -74.14694444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Blagoveshchensk",
+  "to": "Moscow\u2013Domodedovo",
+  "fromPage": "Ignatyevo Airport",
+  "toPage": "Moscow Domodedovo Airport",
+  "dist": "5,620 km (3,492 mi; 3,035 nmi)",
+  "dur": "8:20",
+  "km": 5620,
+  "min": 500,
+  "fromLL": [
+   50.425,
+   127.41333333
+  ],
+  "toLL": [
+   55.40861111,
+   37.90611111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Blagoveshchensk",
+  "to": "Moscow\u2013Domodedovo",
+  "fromPage": "Ignatyevo Airport",
+  "toPage": "Moscow Domodedovo Airport",
+  "dist": "5,620 km (3,492 mi; 3,035 nmi)",
+  "dur": "8:15",
+  "km": 5620,
+  "min": 495,
+  "fromLL": [
+   50.425,
+   127.41333333
+  ],
+  "toLL": [
+   55.40861111,
+   37.90611111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Boston",
+  "to": "San Francisco",
+  "fromPage": "Logan International Airport",
+  "toPage": "San Francisco International Airport",
+  "dist": "4,352 km (2,704 mi; 2,350 nmi)",
+  "dur": "6:51",
+  "km": 4352,
+  "min": 411,
+  "fromLL": [
+   42.36305556,
+   -71.00638889
+  ],
+  "toLL": [
+   37.61888889,
+   -122.375
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Brisbane",
+  "to": "Manila",
+  "fromPage": "Brisbane Airport",
+  "toPage": "Ninoy Aquino International Airport",
+  "dist": "5,789 km (3,597 mi; 3,126 nmi)",
+  "dur": "7:19",
+  "km": 5789,
+  "min": 439,
+  "fromLL": [
+   -27.38333333,
+   153.11833333
+  ],
+  "toLL": [
+   14.50833333,
+   121.01972222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Copenhagen",
+  "to": "Washington\u2013Dulles",
+  "fromPage": "Copenhagen Airport",
+  "toPage": "Dulles International Airport",
+  "dist": "6,557 km (4,074 mi; 3,540 nmi)",
+  "dur": "9:15",
+  "km": 6557,
+  "min": 555,
+  "fromLL": [
+   55.61805556,
+   12.65611111
+  ],
+  "toLL": [
+   38.94444444,
+   -77.45583333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Mumbai",
+  "to": "Amsterdam",
+  "fromPage": "Chhatrapati Shivaji Maharaj International Airport",
+  "toPage": "Amsterdam Schiphol Airport",
+  "dist": "6,866 km (4,266 mi; 3,707 nmi)",
+  "dur": "10:15",
+  "km": 6866,
+  "min": 615,
+  "fromLL": [
+   19.08861111,
+   72.86805556
+  ],
+  "toLL": [
+   52.3,
+   4.765
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Los Angeles",
+  "to": "Brisbane",
+  "fromPage": "Los Angeles International Airport",
+  "toPage": "Brisbane Airport",
+  "dist": "11,525 km (7,161 mi; 6,223 nmi)",
+  "dur": "14:45",
+  "km": 11525,
+  "min": 885,
+  "fromLL": [
+   33.9425,
+   -118.40805556
+  ],
+  "toLL": [
+   -27.38333333,
+   153.11833333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Vancouver",
+  "to": "Hong Kong",
+  "fromPage": "Vancouver International Airport",
+  "toPage": "Hong Kong International Airport",
+  "dist": "10,287 km (6,392 mi; 5,555 nmi)",
+  "dur": "13:55",
+  "km": 10287,
+  "min": 835,
+  "fromLL": [
+   49.19472222,
+   -123.1825
+  ],
+  "toLL": [
+   22.30888889,
+   113.91444444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Kuwait City",
+  "to": "Casablanca",
+  "fromPage": "Kuwait International Airport",
+  "toPage": "Mohammed V International Airport",
+  "dist": "5,247 km (3,260 mi; 2,833 nmi)",
+  "dur": "8:00",
+  "km": 5247,
+  "min": 480,
+  "fromLL": [
+   29.22666667,
+   47.98
+  ],
+  "toLL": [
+   33.36722222,
+   -7.58972222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Kuala Lumpur-International",
+  "to": "Algiers",
+  "fromPage": "Kuala Lumpur International Airport",
+  "toPage": "Houari Boumediene Airport",
+  "dist": "10,564 km (6,564 mi; 5,704 nmi)",
+  "dur": "14:45",
+  "km": 10564,
+  "min": 885,
+  "fromLL": [
+   2.74333333,
+   101.69805556
+  ],
+  "toLL": [
+   36.69101389,
+   3.21540833
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Liberia",
+  "to": "Zurich",
+  "fromPage": "Guanacaste Airport",
+  "toPage": "Zurich Airport",
+  "dist": "9,455 km (5,875 mi; 5,105 nmi)",
+  "dur": "10:45",
+  "km": 9455,
+  "min": 645,
+  "fromLL": [
+   10.59305556,
+   -85.54555556
+  ],
+  "toLL": [
+   47.46472222,
+   8.54916667
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Caracas",
+  "to": "Moscow\u2013Vnukovo",
+  "fromPage": "Sim\u00f3n Bol\u00edvar International Airport (Venezuela)",
+  "toPage": "Vnukovo International Airport",
+  "dist": "9,921 km (6,165 mi; 5,357 nmi)",
+  "dur": "13:05",
+  "km": 9921,
+  "min": 785,
+  "fromLL": [
+   10.60305556,
+   -66.99055556
+  ],
+  "toLL": [
+   55.59611111,
+   37.2675
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Shenzhen",
+  "to": "Mexico City\u2013Benito Ju\u00e1rez",
+  "fromPage": "Shenzhen Bao'an International Airport",
+  "toPage": "Mexico City International Airport",
+  "dist": "14,147 km (8,791 mi; 7,639 nmi)",
+  "dur": "16:00",
+  "km": 14147,
+  "min": 960,
+  "fromLL": [
+   22.63944444,
+   113.81083333
+  ],
+  "toLL": [
+   19.43611111,
+   -99.07194444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "New York\u2013JFK",
+  "to": "Singapore",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Changi Airport",
+  "dist": "15,349 km (9,537 mi; 8,288 nmi)",
+  "dur": "18:40",
+  "km": 15349,
+  "min": 1120,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   1.35916667,
+   103.98944444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "New York\u2013JFK",
+  "to": "Manila",
+  "fromPage": "John F. Kennedy International Airport",
+  "toPage": "Ninoy Aquino International Airport",
+  "dist": "13,712 km (8,520 mi; 7,404 nmi)",
+  "dur": "17:20",
+  "km": 13712,
+  "min": 1040,
+  "fromLL": [
+   40.63972222,
+   -73.77888889
+  ],
+  "toLL": [
+   14.50833333,
+   121.01972222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Auckland",
+  "to": "Dubai\u2013International",
+  "fromPage": "Auckland Airport",
+  "toPage": "Dubai International Airport",
+  "dist": "14,200 km (8,823 mi; 7,667 nmi)",
+  "dur": "17:10",
+  "km": 14200,
+  "min": 1030,
+  "fromLL": [
+   -37.00805556,
+   174.79166667
+  ],
+  "toLL": [
+   25.25277778,
+   55.36444444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Resolute",
+  "to": "Iqaluit",
+  "fromPage": "Resolute Bay Airport",
+  "toPage": "Iqaluit Airport",
+  "dist": "1,581 km (982 mi; 854 nmi)",
+  "dur": "3:40",
+  "km": 1581,
+  "min": 220,
+  "fromLL": [
+   74.71694444,
+   -94.96944444
+  ],
+  "toLL": [
+   63.75666667,
+   -68.55611111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Totegegie",
+  "to": "Papeete",
+  "fromPage": "Totegegie Airport",
+  "toPage": "Faa\u02bba International Airport",
+  "dist": "1,655 km (1,028 mi; 894 nmi)",
+  "dur": "4:00",
+  "km": 1655,
+  "min": 240,
+  "fromLL": [
+   -23.08444444,
+   -134.88527778
+  ],
+  "toLL": [
+   -17.55666667,
+   -149.61138889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Newark",
+  "to": "Minneapolis/Saint Paul",
+  "fromPage": "Newark Liberty International Airport",
+  "toPage": "Minneapolis\u2013Saint Paul International Airport",
+  "dist": "1,623 km (1,008 mi; 876 nmi)",
+  "dur": "3:10",
+  "km": 1623,
+  "min": 190,
+  "fromLL": [
+   40.6925,
+   -74.16861111
+  ],
+  "toLL": [
+   44.88194444,
+   -93.22166667
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Yellowknife",
+  "to": "Resolute",
+  "fromPage": "Yellowknife Airport",
+  "toPage": "Resolute Bay Airport",
+  "dist": "1,560 km (969 mi; 842 nmi)",
+  "dur": "2:35",
+  "km": 1560,
+  "min": 155,
+  "fromLL": [
+   62.46305556,
+   -114.44027778
+  ],
+  "toLL": [
+   74.71694444,
+   -94.96944444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Edmonton",
+  "to": "West Palm Beach",
+  "fromPage": "Edmonton International Airport",
+  "toPage": "Palm Beach International Airport",
+  "dist": "4,047 km (2,515 mi; 2,185 nmi)",
+  "dur": "5:35",
+  "km": 4047,
+  "min": 335,
+  "fromLL": [
+   53.31,
+   -113.57944444
+  ],
+  "toLL": [
+   26.6832,
+   -80.0956
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Kabul",
+  "to": "Istanbul",
+  "fromPage": "Kabul International Airport",
+  "toPage": "Istanbul Airport",
+  "dist": "3,602 km (2,238 mi; 1,945 nmi)",
+  "dur": "6:00",
+  "km": 3602,
+  "min": 360,
+  "fromLL": [
+   34.56583333,
+   69.21305556
+  ],
+  "toLL": [
+   41.26222222,
+   28.72777778
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Moscow\u2013Sheremetyevo",
+  "to": "Algiers",
+  "fromPage": "Sheremetyevo International Airport",
+  "toPage": "Houari Boumediene Airport",
+  "dist": "3,337 km (2,074 mi; 1,802 nmi)",
+  "dur": "4:55",
+  "km": 3337,
+  "min": 295,
+  "fromLL": [
+   55.97277778,
+   37.41472222
+  ],
+  "toLL": [
+   36.69101389,
+   3.21540833
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Yakutsk",
+  "to": "Moscow-Vnukovo",
+  "fromPage": "Yakutsk Airport",
+  "toPage": "Moscow Vnukovo Airport",
+  "dist": "4,927 km (3,061 mi; 2,660 nmi)",
+  "dur": "7:00",
+  "km": 4927,
+  "min": 420,
+  "fromLL": [
+   62.09333333,
+   129.77055556
+  ],
+  "toLL": [
+   55.59611111,
+   37.2675
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Buenos Aires\u2013Ezeiza",
+  "to": "Panama City\u2013Tocumen",
+  "fromPage": "Ezeiza International Airport",
+  "toPage": "Tocumen International Airport",
+  "dist": "5,331 km (3,313 mi; 2,879 nmi)",
+  "dur": "7:26",
+  "km": 5331,
+  "min": 446,
+  "fromLL": [
+   -34.82222222,
+   -58.53583333
+  ],
+  "toLL": [
+   9.07138889,
+   -79.38361111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Houston\u2013Intercontinental",
+  "to": "Seattle/Tacoma",
+  "fromPage": "George Bush Intercontinental Airport",
+  "toPage": "Seattle\u2013Tacoma International Airport",
+  "dist": "3,016 km (1,874 mi; 1,629 nmi)",
+  "dur": "5:00",
+  "km": 3016,
+  "min": 300,
+  "fromLL": [
+   29.98444444,
+   -95.34138889
+  ],
+  "toLL": [
+   47.44888889,
+   -122.30944444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Anchorage",
+  "to": "Kailua-Kona",
+  "fromPage": "Ted Stevens Anchorage International Airport",
+  "toPage": "Kona International Airport",
+  "dist": "4,626 km (2,874 mi; 2,498 nmi)",
+  "dur": "6:26",
+  "km": 4626,
+  "min": 386,
+  "fromLL": [
+   61.17416667,
+   -149.99833333
+  ],
+  "toLL": [
+   19.73888889,
+   -156.04555556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Bras\u00edlia",
+  "to": "Orlando",
+  "fromPage": "Bras\u00edlia International Airport",
+  "toPage": "Orlando International Airport",
+  "dist": "6,079 km (3,777 mi; 3,282 nmi)",
+  "dur": "8:10",
+  "km": 6079,
+  "min": 490,
+  "fromLL": [
+   -15.87111111,
+   -47.91861111
+  ],
+  "toLL": [
+   28.42944444,
+   -81.30888889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Montevideo",
+  "to": "Panama City\u2013Tocumen",
+  "fromPage": "Carrasco International Airport",
+  "toPage": "Tocumen International Airport",
+  "dist": "5,447 km (3,385 mi; 2,941 nmi)",
+  "dur": "7:32",
+  "km": 5447,
+  "min": 452,
+  "fromLL": [
+   -34.83833333,
+   -56.03083333
+  ],
+  "toLL": [
+   9.07138889,
+   -79.38361111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Singapore",
+  "to": "Frankfurt",
+  "fromPage": "Changi Airport",
+  "toPage": "Frankfurt Airport",
+  "dist": "10,272 km (6,383 mi; 5,546 nmi)",
+  "dur": "13:50",
+  "km": 10272,
+  "min": 830,
+  "fromLL": [
+   1.35916667,
+   103.98944444
+  ],
+  "toLL": [
+   50.03333333,
+   8.57055556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Frankfurt",
+  "to": "Buenos Aires\u2013Ezeiza",
+  "fromPage": "Frankfurt Airport",
+  "toPage": "Ezeiza International Airport",
+  "dist": "11,479 km (7,133 mi; 6,198 nmi)",
+  "dur": "13:50",
+  "km": 11479,
+  "min": 830,
+  "fromLL": [
+   50.03333333,
+   8.57055556
+  ],
+  "toLL": [
+   -34.82222222,
+   -58.53583333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Mal\u00e9",
+  "to": "Moscow",
+  "fromPage": "Velana International Airport",
+  "toPage": "Vnukovo International Airport",
+  "dist": "6,560 km (4,076 mi; 3,542 nmi)",
+  "dur": "9:30",
+  "km": 6560,
+  "min": 570,
+  "fromLL": [
+   4.19166667,
+   73.52888889
+  ],
+  "toLL": [
+   55.59611111,
+   37.2675
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Los Angeles",
+  "to": "Honolulu",
+  "fromPage": "Los Angeles International Airport",
+  "toPage": "Daniel K. Inouye International Airport",
+  "dist": "4,113 km (2,556 mi; 2,221 nmi)",
+  "dur": "6:07",
+  "km": 4113,
+  "min": 367,
+  "fromLL": [
+   33.9425,
+   -118.40805556
+  ],
+  "toLL": [
+   21.31861111,
+   -157.9225
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Munich",
+  "to": "Houston\u2013Intercontinental",
+  "fromPage": "Munich Airport",
+  "toPage": "George Bush Intercontinental Airport",
+  "dist": "8,718 km (5,417 mi; 4,707 nmi)",
+  "dur": "12:10",
+  "km": 8718,
+  "min": 730,
+  "fromLL": [
+   48.35388889,
+   11.78611111
+  ],
+  "toLL": [
+   29.98444444,
+   -95.34138889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Newark",
+  "to": "Honolulu",
+  "fromPage": "Newark Liberty International Airport",
+  "toPage": "Daniel K. Inouye International Airport",
+  "dist": "7,986 km (4,962 mi; 4,312 nmi)",
+  "dur": "11:12",
+  "km": 7986,
+  "min": 672,
+  "fromLL": [
+   40.6925,
+   -74.16861111
+  ],
+  "toLL": [
+   21.31861111,
+   -157.9225
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Houston\u2013Intercontinental",
+  "to": "Honolulu",
+  "fromPage": "George Bush Intercontinental Airport",
+  "toPage": "Daniel K. Inouye International Airport",
+  "dist": "6,282 km (3,903 mi; 3,392 nmi)",
+  "dur": "8:42",
+  "km": 6282,
+  "min": 522,
+  "fromLL": [
+   29.98444444,
+   -95.34138889
+  ],
+  "toLL": [
+   21.31861111,
+   -157.9225
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "San Francisco",
+  "to": "Sydney",
+  "fromPage": "San Francisco International Airport",
+  "toPage": "Sydney Airport",
+  "dist": "11,937 km (7,417 mi; 6,445 nmi)",
+  "dur": "16:15",
+  "km": 11937,
+  "min": 975,
+  "fromLL": [
+   37.61888889,
+   -122.375
+  ],
+  "toLL": [
+   -33.94611111,
+   151.17722222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Auckland",
+  "to": "Doha",
+  "fromPage": "Auckland Airport",
+  "toPage": "Hamad International Airport",
+  "dist": "14,535 km (9,032 mi; 7,848 nmi)",
+  "dur": "17:50",
+  "km": 14535,
+  "min": 1070,
+  "fromLL": [
+   -37.00805556,
+   174.79166667
+  ],
+  "toLL": [
+   25.27305556,
+   51.60805556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Yuzhno\u2013Sakhalinsk",
+  "to": "Moscow\u2013Sheremetyevo",
+  "fromPage": "Yuzhno-Sakhalinsk Airport",
+  "toPage": "Sheremetyevo International Airport",
+  "dist": "6,662 km (4,140 mi; 3,597 nmi)",
+  "dur": "8:50",
+  "km": 6662,
+  "min": 530,
+  "fromLL": [
+   46.88694444,
+   142.72194444
+  ],
+  "toLL": [
+   55.97277778,
+   37.41472222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Jeddah",
+  "to": "Los Angeles",
+  "fromPage": "King Abdulaziz International Airport",
+  "toPage": "Los Angeles International Airport",
+  "dist": "13,409 km (8,332 mi; 7,240 nmi)",
+  "dur": "16:15",
+  "km": 13409,
+  "min": 975,
+  "fromLL": [
+   21.67944444,
+   39.15666667
+  ],
+  "toLL": [
+   33.9425,
+   -118.40805556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Chicago\u2013O'Hare",
+  "to": "Addis Ababa",
+  "fromPage": "O'Hare International Airport",
+  "toPage": "Addis Ababa Bole International Airport",
+  "dist": "12,194 km (7,577 mi; 6,584 nmi)",
+  "dur": "13:45",
+  "km": 12194,
+  "min": 825,
+  "fromLL": [
+   41.97861111,
+   -87.90472222
+  ],
+  "toLL": [
+   8.97777778,
+   38.79944444
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Perth",
+  "to": "London\u2013Heathrow",
+  "fromPage": "Perth Airport",
+  "toPage": "Heathrow Airport",
+  "dist": "14,499 km (9,009 mi; 7,829 nmi)",
+  "dur": "17:50",
+  "km": 14499,
+  "min": 1070,
+  "fromLL": [
+   -31.94,
+   115.965
+  ],
+  "toLL": [
+   51.4775,
+   -0.46138889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Chicago\u2013O'Hare",
+  "to": "Tokyo\u2013Haneda",
+  "fromPage": "O'Hare International Airport",
+  "toPage": "Haneda Airport",
+  "dist": "10,147 km (6,305 mi; 5,479 nmi)",
+  "dur": "13:35",
+  "km": 10147,
+  "min": 815,
+  "fromLL": [
+   41.97861111,
+   -87.90472222
+  ],
+  "toLL": [
+   35.55333333,
+   139.78111111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Tomsk",
+  "to": "Nizhny Novgorod",
+  "fromPage": "Tomsk Kamov Airport",
+  "toPage": "Strigino International Airport",
+  "dist": "2,525 km (1,569 mi; 1,363 nmi)",
+  "dur": "3:55",
+  "km": 2525,
+  "min": 235,
+  "fromLL": [
+   56.38666667,
+   85.21055556
+  ],
+  "toLL": [
+   56.23,
+   43.78666667
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Newark",
+  "to": "Chattanooga",
+  "fromPage": "Newark Liberty International Airport",
+  "toPage": "Chattanooga Metropolitan Airport",
+  "dist": "1,163 km (723 mi; 628 nmi)",
+  "dur": "2:23",
+  "km": 1163,
+  "min": 143,
+  "fromLL": [
+   40.6925,
+   -74.16861111
+  ],
+  "toLL": [
+   35.03527778,
+   -85.20388889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Charlotte",
+  "to": "Aspen",
+  "fromPage": "Charlotte Douglas International Airport",
+  "toPage": "Aspen/Pitkin County Airport",
+  "dist": "2,333 km (1,450 mi; 1,260 nmi)",
+  "dur": "4:20",
+  "km": 2333,
+  "min": 260,
+  "fromLL": [
+   35.21388889,
+   -80.94305556
+  ],
+  "toLL": [
+   39.22305556,
+   -106.86888889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Johannesburg\u2013O. R. Tambo",
+  "to": "Entebbe",
+  "fromPage": "O. R. Tambo International Airport",
+  "toPage": "Entebbe International Airport",
+  "dist": "2,931 km (1,821 mi; 1,583 nmi)",
+  "dur": "4:15",
+  "km": 2931,
+  "min": 255,
+  "fromLL": [
+   -26.13333333,
+   28.25
+  ],
+  "toLL": [
+   0.04472222,
+   32.44305556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Munich",
+  "to": "Madrid",
+  "fromPage": "Munich Airport",
+  "toPage": "Madrid\u2013Barajas Airport",
+  "dist": "1,498 km (931 mi; 809 nmi)",
+  "dur": "2:50",
+  "km": 1498,
+  "min": 170,
+  "fromLL": [
+   48.35388889,
+   11.78611111
+  ],
+  "toLL": [
+   40.47222222,
+   -3.56083333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Manado",
+  "to": "Guangzhou",
+  "fromPage": "Sam Ratulangi International Airport",
+  "toPage": "Guangzhou Baiyun International Airport",
+  "dist": "2,832 km (1,760 mi; 1,529 nmi)",
+  "dur": "3:52",
+  "km": 2832,
+  "min": 232,
+  "fromLL": [
+   1.54916667,
+   124.92638889
+  ],
+  "toLL": [
+   23.3925,
+   113.29888889
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Shanghai\u2013Hongqiao",
+  "to": "Chengdu\u2013Tianfu",
+  "fromPage": "Shanghai Hongqiao International Airport",
+  "toPage": "Chengdu Tianfu International Airport",
+  "dist": "1,618 km (1,005 mi; 874 nmi)",
+  "dur": "3:10[citation needed]\tWikipedia:Citation needed",
+  "km": 1618,
+  "min": 190,
+  "fromLL": [
+   31.19805556,
+   121.33638889
+  ],
+  "toLL": [
+   30.319,
+   104.445
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Reykjavik",
+  "to": "Ilulissat",
+  "fromPage": "Keflavik International Airport",
+  "toPage": "Nerlerit Inaat Airport",
+  "dist": "1,386 km (861 mi; 748 nmi)",
+  "dur": "3:25",
+  "km": 1386,
+  "min": 205,
+  "fromLL": [
+   63.985,
+   -22.60555556
+  ],
+  "toLL": [
+   70.74305556,
+   -22.65055556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Victoria Falls",
+  "to": "Cape Town",
+  "fromPage": "Victoria Falls Airport",
+  "toPage": "Cape Town International Airport",
+  "dist": "1,900 km (1,181 mi; 1,026 nmi)",
+  "dur": "3:05",
+  "km": 1900,
+  "min": 185,
+  "fromLL": [
+   -18.09583333,
+   25.83888889
+  ],
+  "toLL": [
+   -33.96944444,
+   18.59722222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Victoria Falls",
+  "to": "Cape Town",
+  "fromPage": "Victoria Falls Airport",
+  "toPage": "Cape Town International Airport",
+  "dist": "1,900 km (1,181 mi; 1,026 nmi)",
+  "dur": "3:05",
+  "km": 1900,
+  "min": 185,
+  "fromLL": [
+   -18.09583333,
+   25.83888889
+  ],
+  "toLL": [
+   -33.96944444,
+   18.59722222
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "White Plains",
+  "to": "Miami\u2013Opa Locka",
+  "fromPage": "Westchester County Airport",
+  "toPage": "Opa Locka Airport",
+  "dist": "1,787 km (1,110 mi; 965 nmi)",
+  "dur": "3:15",
+  "km": 1787,
+  "min": 195,
+  "fromLL": [
+   41.06694444,
+   -73.7075
+  ],
+  "toLL": [
+   25.9075,
+   -80.27833333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Volgograd",
+  "to": "Novosibirsk",
+  "fromPage": "Volgograd International Airport",
+  "toPage": "Novosibirsk Tolmachevo Airport",
+  "dist": "2,686 km (1,669 mi; 1,450 nmi)",
+  "dur": "4:05",
+  "km": 2686,
+  "min": 245,
+  "fromLL": [
+   48.78166667,
+   44.34666667
+  ],
+  "toLL": [
+   55.0125,
+   82.65055556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "St. Louis",
+  "to": "San Francisco",
+  "fromPage": "St. Louis Lambert International Airport",
+  "toPage": "San Francisco International Airport",
+  "dist": "2,800 km (1,740 mi; 1,512 nmi)",
+  "dur": "4:44",
+  "km": 2800,
+  "min": 284,
+  "fromLL": [
+   38.74722222,
+   -90.36138889
+  ],
+  "toLL": [
+   37.61888889,
+   -122.375
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Saint Helena",
+  "to": "Johannesburg\u2013O. R. Tambo",
+  "fromPage": "Saint Helena Airport",
+  "toPage": "O. R. Tambo International Airport",
+  "dist": "3,685 km (2,290 mi; 1,990 nmi)",
+  "dur": "4:45",
+  "km": 3685,
+  "min": 285,
+  "fromLL": [
+   -15.95916667,
+   -5.64583333
+  ],
+  "toLL": [
+   -26.13333333,
+   28.25
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Astana",
+  "to": "Minsk",
+  "fromPage": "Astana Airport",
+  "toPage": "Minsk National Airport",
+  "dist": "2,923 km (1,816 mi; 1,578 nmi)",
+  "dur": "4:20",
+  "km": 2923,
+  "min": 260,
+  "fromLL": [
+   51.02194444,
+   71.46694444
+  ],
+  "toLL": [
+   53.8825,
+   28.0325
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Singapore",
+  "to": "Davao",
+  "fromPage": "Changi Airport",
+  "toPage": "Francisco Bangoy International Airport",
+  "dist": "2,486 km (1,545 mi; 1,342 nmi)",
+  "dur": "3:35",
+  "km": 2486,
+  "min": 215,
+  "fromLL": [
+   1.35916667,
+   103.98944444
+  ],
+  "toLL": [
+   7.12527778,
+   125.64583333
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Montreal",
+  "to": "Vancouver",
+  "fromPage": "Montr\u00e9al\u2013Trudeau International Airport",
+  "toPage": "Vancouver International Airport",
+  "dist": "3,693 km (2,295 mi; 1,994 nmi)",
+  "dur": "5:47",
+  "km": 3693,
+  "min": 347,
+  "fromLL": [
+   45.47055556,
+   -73.74083333
+  ],
+  "toLL": [
+   49.19472222,
+   -123.1825
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Atlanta\u2013Peachtree",
+  "to": "Cincinnati\u2013Lunken",
+  "fromPage": "DeKalb-Peachtree Airport",
+  "toPage": "Cincinnati Municipal Lunken Airport",
+  "dist": "580 km (360 mi; 313 nmi)",
+  "dur": "1:06",
+  "km": 580,
+  "min": 66,
+  "fromLL": [
+   33.87555556,
+   -84.30194444
+  ],
+  "toLL": [
+   39.10333333,
+   -84.41861111
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Brisbane",
+  "to": "Adelaide",
+  "fromPage": "Brisbane Airport",
+  "toPage": "Adelaide Airport",
+  "dist": "1,614 km (1,003 mi; 871 nmi)",
+  "dur": "3:10",
+  "km": 1614,
+  "min": 190,
+  "fromLL": [
+   -27.38333333,
+   153.11833333
+  ],
+  "toLL": [
+   -34.945,
+   138.53055556
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "The Granites",
+  "to": "Perth",
+  "fromPage": "The Granites Airport",
+  "toPage": "Perth Airport",
+  "dist": "1,908 km (1,186 mi; 1,030 nmi)",
+  "dur": "3:25",
+  "km": 1908,
+  "min": 205,
+  "fromLL": [
+   -20.54833333,
+   130.35
+  ],
+  "toLL": [
+   -31.94,
+   115.965
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Moscow-Zhukovsky",
+  "to": "Tel Aviv",
+  "fromPage": "Zhukovsky International Airport",
+  "toPage": "Ben Gurion Airport",
+  "dist": "2,628 km (1,633 mi; 1,419 nmi)",
+  "dur": "5:45",
+  "km": 2628,
+  "min": 345,
+  "fromLL": [
+   55.55333333,
+   38.15166667
+  ],
+  "toLL": [
+   32.00944444,
+   34.88277778
+  ]
+ },
+ {
+  "src": "by-aircraft",
+  "from": "Moscow-Zhukovsky",
+  "to": "Tel Aviv",
+  "fromPage": "Zhukovsky International Airport",
+  "toPage": "Ben Gurion Airport",
+  "dist": "2,628 km (1,633 mi; 1,419 nmi)",
+  "dur": "5:45",
+  "km": 2628,
+  "min": 345,
+  "fromLL": [
+   55.55333333,
+   38.15166667
+  ],
+  "toLL": [
+   32.00944444,
+   34.88277778
+  ]
+ }
+]
