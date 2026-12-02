@@ -66,6 +66,7 @@ for (const f of facts.antipodes) {
   const m = L.measure(pt(...f.a), pt(...f.b));
   ok(`near-antipodes ${f.a}/${f.b}: aimed, on the ellipsoid`, m.exact === true && m.aimed === true, JSON.stringify(m));
   near(`near-antipodes ${f.a}/${f.b}: km to a tenth of a millimetre`, m.km, f.km, 1e-4);
+  ok(`near-antipodes ${f.a}/${f.b}: bearing in [0, 360)`, m.bearing >= 0 && m.bearing < 360, `${m.bearing}`);
 }
 // Where Vincenty gives up, antipodal() aims the direct formula. The sphere it replaced was
 // within 0.5% on distance and tens of degrees out on the heading the page prints.
@@ -74,6 +75,10 @@ for (const f of facts.aimed) {
   ok(`${tag}: Vincenty gave up here, so this is the aim`, m.aimed === true, JSON.stringify(m));
   near(`${tag}: km to a tenth of a millimetre`, m.km, f.km, 1e-7);
   ok(`${tag}: bearing to 1e-6°`, bearingGap(m.bearing, f.bearing) < 1e-6, `${m.bearing} vs ${f.bearing}`);
+  // bearingGap is modular and compass() re-normalises, so neither notices a bearing left
+  // negative by antipodal()'s own wrap. app.js prints `Math.round(m.bearing) % 360`, which
+  // keeps the sign: that would read "-165° as you leave Da Nang" (2026-12-02).
+  ok(`${tag}: bearing in [0, 360)`, m.bearing >= 0 && m.bearing < 360, `${m.bearing}`);
   eq(`${tag}: the compass word`, L.compass(m.bearing), L.compass(f.bearing));
 }
 ok('aimed pairs to check', facts.aimed.length >= 4);
@@ -117,6 +122,9 @@ eq('London to New York: its points are untouched', L.mapFrame(L.route(lon, nyc))
 const fSS = L.mapFrame(L.route(syd, scl));
 ok('Sydney to Santiago: centred in the South Pacific and unbroken', fSS.c === -140 && jump(fSS.pts) < 10, [fSS.c, jump(fSS.pts)]);
 ok('either direction gives the same centre', L.mapFrame(L.route(tyo, pao)).c === L.mapFrame(L.route(pao, tyo)).c);
+// A route whose accumulated middle lands on 180 exactly: wrapLon takes that to -180 around 0,
+// and would leave it at +180 around any other centre, mirroring the map (2026-12-02).
+eq('a route centred on the date line maps to -180, not +180', L.mapFrame(L.route(pt(0, 170), pt(0, -170))).c, -180);
 eq('wrapLon: into [c-180, c+180)', [L.wrapLon(139.69, -150), L.wrapLon(-122, 160), L.wrapLon(10, 0), L.wrapLon(180, 0), L.wrapLon(-200, 0)], [-220.31, 238, 10, -180, 160]);
 // Every shipped town against every 97th: the frame holds the whole route, unbroken, with
 // both towns at its ends, and moves off Greenwich exactly when the old map split the line.
@@ -153,6 +161,13 @@ ok('Honolulu to Kahului: centred on the hop', Math.abs(vHO.x + 8 - (-157.86 - 15
 const vNS = view(pt(59.33, 18.07), pt(37.98, 23.73));
 ok('Stockholm to Athens (north-south): the height sets the box, width is twice it', Math.abs(vNS.h - 21.35 * 1.5) < 1e-6 && vNS.w === 2 * vNS.h, vNS);
 eq('London to Sydney: the whole world', [view(lon, syd).x, view(lon, syd).w, view(lon, syd).zoom], [-180, 360, 1]);
+// Exactly at MAX_VIEW the cut is strict, so a 180°-wide box is still drawn zoomed: 120° of
+// longitude x 1.5 is 180 exactly. At `>=` this would fall back to the whole world, and the zoom
+// pins 360/w (2026-12-02: both survived mutation, the sweep never having run mapView).
+eq('a box exactly 180° wide is still zoomed, not the whole world',
+  L.mapView([[-60, 0], [60, 0]], 0), { x: -90, y: -45, w: 180, h: 90, zoom: 2 });
+eq('one degree wider than MAX_VIEW is the whole world',
+  L.mapView([[-60.5, 0], [60.5, 0]], 0), { x: -180, y: -90, w: 360, h: 180, zoom: 1 });
 const vPT = view(pao, tyo);
 ok('Palo Alto to Tokyo: zoomed on the Pacific-centred frame', vPT.zoom > 1 && vPT.c !== 0 && vPT.x < -180 && roomy(vPT), vPT);
 const vSv = view(pt(82.50, -62.35), pt(78.22, 15.65));
@@ -174,6 +189,17 @@ const fit = (s, v, chars) => s.x - 0.31 * s.fs * chars >= v.x - 1e-9 && s.x + 0.
   ok('a name above a town by the pole stays on the map', top.y - top.fs >= -90 - 1e-9, top);
   const bot = L.nameSpot([0, -89.9], [0, 80], { x: -180, y: -90, w: 360, h: 180 }, 360 / 312, 4);
   ok('a name below a town by the South Pole stays on the map', bot.y <= 90 - 0.3 * bot.fs + 1e-9, bot);
+  // Two towns at the same point: `above` breaks the tie on longitude, and neither is east of
+  // the other, so the name goes below. At `<=` both would go above and overlap. The two
+  // offsets are pinned here because nothing else measures them: the gap above the dot is 6
+  // view units per 12 px of font, and a clamped name keeps 3 of padding (2026-12-02).
+  const W = { x: -180, y: -90, w: 360, h: 180 }, uu = 0.25;  // fs = 3, gap = 1.5
+  const same = L.nameSpot([0, 10], [0, 10], W, uu, 4);
+  near('a town paired with itself is named below its dot', same.y, -10 + 1.5 + 0.8 * 3, 1e-9);
+  const hi2 = L.nameSpot([0, 10], [0, 0], W, uu, 4);
+  near('the northern name sits exactly 6 view units above its dot', hi2.y, -11.5, 1e-9);
+  near('a name clamped to the left edge keeps 3 units of padding past its half-width',
+    L.nameSpot([W.x, 10], [0, 0], W, uu, 10).x, -180 + 0.31 * 3 * 10 + 3 * uu, 1e-9);
 }
 if (shipped) {
   const P = shipped.places;
@@ -261,6 +287,14 @@ ok('and says so', plain(pt2.text).startsWith('Jet lag: 17 h ahead is the same bo
 eq('Apia: 24 h is no jet lag', L.jetLag(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27).text, 'Jet lag: none. 24 h on the clock is the same time of day to a body.');
 eq('one zone is below the threshold', L.jetLag(ny, { label: 'Chicago', tz: 'America/Chicago' }, nov2).days, 0);
 ok('three zones is above it', L.jetLag(pa, ny, nov2).days === 3 && /about 3 days in New York City, and about 2 coming home/.test(plain(L.jetLag(pa, ny, nov2).text)), L.jetLag(pa, ny, nov2).text);
+// days is `Math.max(1, round(|x| / 60 / rate))`, and days === 1 is reachable only going WEST:
+// east would need under 1.5 h, which the 2 h floor two lines up already returns on. New York to
+// Denver is exactly 2 h west, so round(120 / 90) = 1. Nothing exercised days === 1, so the
+// singular was never printed and `days === 1 ? '' : 's'` could become `days === 2` unseen,
+// giving "1 days" here and "2 day" at three zones (2026-12-02).
+const nyDen = L.jetLag(ny, { label: 'Denver', tz: 'America/Denver' }, nov2);
+eq('two hours west is one day', [nyDen.shift, nyDen.days], [-120, 1]);
+ok('one day is printed in the singular', / about 1 day in Denver,/.test(plain(nyDen.text)), nyDen.text);
 eq('two zones west is one day', [L.jetLag(ny, { label: 'Denver', tz: 'America/Denver' }, nov2).shift, L.jetLag(ny, { label: 'Denver', tz: 'America/Denver' }, nov2).days], [-120, 1]);
 const mw = L.jetLag(find('Madrid, Spain'), find('Wellington, Wellington Region, New Zealand'), oct27);
 eq('Madrid -> Wellington, 12 h: both legs go later, 8 days each way', [mw.shift, mw.days, mw.back], [-720, 8, 8]);
@@ -598,11 +632,19 @@ ok('flown extra never falls as the trip gets longer',
   // symlink into the main checkout. publish.sh stages research/routes.json beside this file.
   const routesFile = ['research/routes.json', '../research/routes.json'].map((r) => here(r)).find(existsSync);
   ok('research/routes.json is readable', !!routesFile);
-  const routes = JSON.parse(readFileSync(routesFile, 'utf8'));
-  const top = routes.reduce((x, r) => (r.km > x.km ? r : x));
-  eq('the longest nonstop is the longest in the route list', [L.LONGEST_NONSTOP.km, /JFK/.test(top.from) && top.to === 'Singapore'], [top.km, true]);
+  // The two fixture-fed checks sit behind the guard, so a missing routes.json is ONE named
+  // failure and not a crash. It cost a day: bin/mutate copies site/ plus the pin's
+  // --sibling dirs, the pin declared only ['test'], and readFileSync(undefined) threw — so
+  // every check below this line vanished and mutate could only say "the suite fails on
+  // UNMUTATED code". Still a FAIL, never a skip: the missing file must redden the suite,
+  // and the shortfall in the count is what mutate's short_measure reads (2026-12-01).
+  if (routesFile) {
+    const routes = JSON.parse(readFileSync(routesFile, 'utf8'));
+    const top = routes.reduce((x, r) => (r.km > x.km ? r : x));
+    eq('the longest nonstop is the longest in the route list', [L.LONGEST_NONSTOP.km, /JFK/.test(top.from) && top.to === 'Singapore'], [top.km, true]);
+    ok('every listed nonstop route stays nonstop', routes.every((r) => L.nonstop(L.measure(pt(...r.fromLL), pt(...r.toLL)).km)));
+  }
   eq('nonstop: 120 km of airport slack past it, and no more', [15349, 15469, 15469.1, 19854].map(L.nonstop), [true, true, false, false]);
-  ok('every listed nonstop route stays nonstop', routes.every((r) => L.nonstop(L.measure(pt(...r.fromLL), pt(...r.toLL)).km)));
   const sin = pt(1.28967, 103.85007), nyc = pt(40.71427, -74.00597), mad = pt(40.4165, -3.70256), wlg = pt(-41.28664, 174.77557), lon = pt(51.50853, -0.12574), syd = pt(-33.86785, 151.20732);
   eq('town to town: Singapore-New York is nonstop, Madrid-Wellington and London-Sydney are not',
     [[sin, nyc], [mad, wlg], [lon, syd]].map(([a, b]) => L.nonstop(L.measure(a, b).km)), [true, false, false]);
@@ -612,6 +654,10 @@ ok('flown extra never falls as the trip gets longer',
   eq('fly words: past the longest nonstop, a stop, and the way back either way', [L.flyWords(1340, 1345, 19854), L.flyWords(1340, 1450, 19854), L.flyWords(1450, 1340, 15470)],
     [far, far + ' · 24 h 10 min coming back', far + ' · 22 h 20 min coming back']);
   eq('fly words: at the bar it is still nonstop', L.flyWords(1100, 1100, 15469), 'scheduled, nonstop');
+  // The with-a-stop branch names the way back from 15 minutes of difference, inclusive. The
+  // pair either side of the cut pins both the comparison and the 15 (2026-12-02).
+  eq('fly words: with a stop, the way back is named from exactly 15 minutes',
+    [L.flyWords(1340, 1354, 19854), L.flyWords(1340, 1355, 19854)], [far, far + ' · 22 h 35 min coming back']);
 }
 
 console.log(`${pass} passed, ${fail} failed`);
