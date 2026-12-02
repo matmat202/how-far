@@ -119,9 +119,18 @@ function draw() {
   const mid = drawMap(a, b);
   // On the seed list the nearest town would be the nearest big city, so name none until the full list is in.
   const n = MORE ? null : L.nearest(PLACES, mid);
-  const where = n && L.placeLabel(n.p);
-  $('midNote').textContent = `Halfway is at ${L.coord(mid)}.${!n ? '' : n.km < 25 ? ` That is in or next to ${where}.`
-    : ` The nearest town is ${where}, ${L.dist(n.km).km} away.`}`;
+  $('midNote').textContent = L.midWords(mid, n, null);
+  if (n && n.km >= L.NEAR_KM) seaOrCountry(mid, n, `${a.label}|${b.label}`);
+}
+
+// The seas and countries (data/where.json, 69 KB gzipped) are fetched the first time a
+// halfway point is far from every town; until then, or if it fails, the line names the town only.
+let WHERE = null;
+function seaOrCountry(mid, n, key) {
+  WHERE ??= getJSON('data/where.json');
+  WHERE.then((w) => {
+    if (`${state.from.label}|${state.to.label}` === key) $('midNote').textContent = L.midWords(mid, n, L.regionAt(w, mid));
+  }, () => { WHERE = null; });
 }
 
 // ---- the two town boxes (as in projects/daylight) ----------------------------------------

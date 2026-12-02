@@ -199,6 +199,47 @@ export function nearest(places, pt) {
   return { p: best, km: bestKm };
 }
 
+// What a point is in, from data/where.json: { words, country, sea } or null. Seas are read
+// first (they are 1:50m, the countries 1:110m, so near a coast the sea's line is the better
+// one). Each ring is flat [lon, lat, ...]; a feature's rings are read even-odd, so an island
+// inside a sea or an enclave inside a country is outside it.
+export function inRing(r, x, y) {
+  let c = false;
+  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+    const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+const inRings = (rings, x, y) => rings.reduce((c, r) => c !== inRing(r, x, y), false);
+export function regionAt(where, pt) {
+  if (!where) return null;
+  const x = wrapLon(pt.lon, 0), y = pt.lat;
+  for (const [words, rings] of where.seas) {
+    if (!inRings(rings, x, y)) continue;
+    // Natural Earth splits the Atlantic and Pacific at the equator, but a ring simplified to
+    // 0.1 degree wanders off it: Los Angeles-Sydney's halfway, 0.1 degrees N, read "South".
+    const half = /^the (North|South) (Atlantic|Pacific) Ocean$/.exec(words);
+    return { words: half ? `the ${y >= 0 ? 'North' : 'South'} ${half[2]} Ocean` : words, country: null, sea: true };
+  }
+  for (const [words, country, rings] of where.lands) if (inRings(rings, x, y)) return { words, country, sea: false };
+  return null;
+}
+// The line under the map. n: nearest(places, mid); r: regionAt(where, mid) or null. A
+// mid-ocean halfway used to name only a town thousands of km off ("The nearest town is
+// Vilyuchinsk, Kamchatka, Russia, 2,577 km away" for Honolulu-Tokyo); now it says the sea
+// first. A country is named only when the nearest town is in a different one.
+export const NEAR_KM = 25;
+export function midWords(mid, n, r) {
+  const at = `Halfway is at ${coord(mid)}`;
+  if (!n) return `${at}.`;
+  const where = placeLabel(n.p), km = dist(n.km).km;
+  if (n.km < NEAR_KM) return `${at}. That is in or next to ${where}.`;
+  if (r && r.sea) return `${at}, in ${r.words}, ${km} from the nearest town, ${where}.`;
+  if (r && r.country !== n.p[P.CC]) return `${at}, in ${r.words}. The nearest town is ${where}, ${km} away.`;
+  return `${at}. The nearest town is ${where}, ${km} away.`;
+}
+
 // "Where I am": the browser's position becomes the nearest town in the list, because
 // every other line on the page (clocks, zone, the URL) needs a town. Said plainly, so a
 // reader 30 km out of town knows the distance is measured from that town's centre.

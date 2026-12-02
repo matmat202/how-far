@@ -660,5 +660,62 @@ ok('flown extra never falls as the trip gets longer',
     [L.flyWords(1340, 1354, 19854), L.flyWords(1340, 1355, 19854)], [far, far + ' · 22 h 35 min coming back']);
 }
 
+// --- what the halfway point is in (data/where.json) -----------------------------------------
+{
+  // A 10x10 square with a 2x2 hole: the hole is an island, outside the sea.
+  const sq = [0, 0, 10, 0, 10, 10, 0, 10], hole = [4, 4, 6, 4, 6, 6, 4, 6];
+  const tw = { seas: [['the Test Sea', [sq, hole]]], lands: [['the Testlands', 'Testland', [[20, 0, 30, 0, 30, 10, 20, 10]]]] };
+  eq('region: inside a sea', L.regionAt(tw, pt(2, 2)), { words: 'the Test Sea', country: null, sea: true });
+  eq('region: an island in the sea is not the sea', L.regionAt(tw, pt(5, 5)), null);
+  eq('region: inside a country', L.regionAt(tw, pt(5, 25)), { words: 'the Testlands', country: 'Testland', sea: false });
+  eq('region: outside everything', L.regionAt(tw, pt(5, 15)), null);
+  eq('region: a longitude past 180 is wrapped', L.regionAt(tw, pt(5, 385)), { words: 'the Testlands', country: 'Testland', sea: false });
+  eq('region: a sea wins over a country it overlaps', L.regionAt({ seas: tw.seas, lands: [['X', 'X', [sq]]] }, pt(2, 2)).words, 'the Test Sea');
+  eq('region: no file, no region', L.regionAt(null, pt(2, 2)), null);
+  // The ocean halves follow the point's own hemisphere, not the simplified ring's edge.
+  const ocean = { seas: [['the South Pacific Ocean', [[-10, -10, 10, -10, 10, 10, -10, 10]]]], lands: [] };
+  eq('region: just north of the equator is North', L.regionAt(ocean, pt(0.1, 0)).words, 'the North Pacific Ocean');
+  eq('region: just south is South', L.regionAt(ocean, pt(-0.1, 0)).words, 'the South Pacific Ocean');
+  eq('region: on the equator is North (as coord says N)', L.regionAt(ocean, pt(0, 0)).words, 'the North Pacific Ocean');
+  eq('region: other seas keep their name', L.regionAt({ seas: [['the Coral Sea', ocean.seas[0][1]]], lands: [] }, pt(-0.1, 0)).words, 'the Coral Sea');
+
+  const wfile = here(existsSync(here('data/where.json')) ? 'data/where.json' : '../site/data/where.json');
+  const W = JSON.parse(readFileSync(wfile, 'utf8'));
+  const at = (lat, lon) => L.regionAt(W, pt(lat, lon))?.words ?? null;
+  eq('where: Honolulu-Tokyo halfway is mid-Pacific', at(32.4, 173.3), 'the North Pacific Ocean');
+  eq('where: London-New York halfway is mid-Atlantic', at(52.4, -41.3), 'the North Atlantic Ocean');
+  eq('where: Cape Town-Perth halfway', at(-44.5, 67.9), 'the Indian Ocean');
+  eq('where: the Southern Ocean is not shouted', at(-62, 0), 'the Southern Ocean');
+  eq('where: a sea inside the land (the Caspian)', at(41.5, 50.5), 'the Caspian Sea');
+  eq('where: the Sahara is in Libya', at(25, 18), 'Libya');
+  eq('where: Lesotho is not South Africa', at(-29.5, 28.2), 'Lesotho');
+  eq('where: the US takes "the"', at(39, -100), 'the United States');
+  eq('where: Greenland', at(72.9, -40), 'Greenland');
+  eq('where: the Big Island is not the sea', L.regionAt(W, pt(19.6, -155.5))?.sea ?? false, false);
+  eq('where: no river is a sea', W.seas.filter(([w]) => / River$/.test(w)), []);
+  // Antarctica has no town of 15,000; every other country must be spelled as its towns' labels
+  // spell it, or midWords would say "in X" beside a town in X.
+  const unspelled = W.lands.filter(([, c]) => !shipped.places.some((p) => p[L.P.CC] === c)).map(([, c]) => c);
+  eq('where: every country is spelled as some town labels it', unspelled, ['Antarctica']);
+
+  // The line under the map.
+  const vil = ['Vilyuchinsk', 'Kamchatka', 'Russia'], fada = ['Fada', 'Ennedi-Ouest', 'Chad'], gi = ['Grand Island', 'Nebraska', 'United States'];
+  const m = pt(32.4, 173.3);
+  eq('mid: no town list yet', L.midWords(m, null, null), 'Halfway is at 32.4° N, 173.3° E.');
+  eq('mid: at sea names the sea, then the town', L.midWords(m, { p: vil, km: 2577 }, { words: 'the North Pacific Ocean', country: null, sea: true }),
+    'Halfway is at 32.4° N, 173.3° E, in the North Pacific Ocean, 2,577 km from the nearest town, Vilyuchinsk, Kamchatka, Russia.');
+  eq('mid: at sea before where.json is in', L.midWords(m, { p: vil, km: 2577 }, null),
+    'Halfway is at 32.4° N, 173.3° E. The nearest town is Vilyuchinsk, Kamchatka, Russia, 2,577 km away.');
+  eq('mid: another country than the town\'s', L.midWords(pt(20, 23.2), { p: fada, km: 357 }, { words: 'Libya', country: 'Libya', sea: false }),
+    'Halfway is at 20.0° N, 23.2° E, in Libya. The nearest town is Fada, Ennedi-Ouest, Chad, 357 km away.');
+  eq('mid: the town\'s own country is not repeated', L.midWords(pt(41.8, -98.8), { p: gi, km: 108 }, { words: 'the United States', country: 'United States', sea: false }),
+    'Halfway is at 41.8° N, 98.8° W. The nearest town is Grand Island, Nebraska, United States, 108 km away.');
+  eq('mid: just under 25 km is in town, sea or not', L.midWords(m, { p: vil, km: 24.99 }, { words: 'the Sea', country: null, sea: true }),
+    'Halfway is at 32.4° N, 173.3° E. That is in or next to Vilyuchinsk, Kamchatka, Russia.');
+  eq('mid: 25 km is out of town', L.midWords(m, { p: vil, km: 25 }, { words: 'the Sea', country: null, sea: true }),
+    'Halfway is at 32.4° N, 173.3° E, in the Sea, 25 km from the nearest town, Vilyuchinsk, Kamchatka, Russia.');
+  eq('mid: the near-town bar the page waits on', L.NEAR_KM, 25);
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
