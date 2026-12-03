@@ -541,7 +541,23 @@ function matchParts(places, q, limit, aliases) {
   }
   const a = aliasRow(places, aliases, q);
   const also = a && inRest(a) && !exact.includes(a) ? [a] : [];
-  return exact.concat(also, prefix.filter((p) => p !== a)).slice(0, limit);
+  const there = rest.length ? [] : biggestThere(places, head).filter((p) => !exact.includes(p) && p !== a);
+  return exact.concat(also, there, prefix.filter((p) => p !== a && !there.includes(p))).slice(0, limit);
+}
+
+// A country or region typed whole ("japan", "england", "hawaii", "usa") is no town's name, so
+// it found nothing, or worse a prefix: "india" offered Indianapolis, "china" Chinandega,
+// "canada" Cañada de Gómez. Its biggest towns now come after the towns really called that
+// and before the prefixes. Whole names only: "ind" stays a prefix search.
+export const THERE_MAX = 5;
+function biggestThere(places, head) {
+  const out = [];
+  for (const p of places) {
+    const a1 = fold(p[P.A1]), cc = fold(p[P.CC]);
+    if (a1 === head || cc === head || COUNTRY_SHORT[head] === cc) out.push(p);
+    if (out.length >= THERE_MAX) break;
+  }
+  return out;
 }
 
 // The row an alias names, or null. The file carries the length of the list it indexes, so a

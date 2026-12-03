@@ -446,6 +446,23 @@ eq('an alias still honours the region after the comma', top('lax, japan') === 'L
   eq('aliasRow names the row', L.aliasRow(toy, al, 'LAX, x')[0], 'Los Angeles');
   eq('aliasRow keys on the part before the comma only', L.aliasRow(toy, { n: 3, aliases: { 'lax x': 1 } }, 'lax, x'), null);
   eq('aliasRow with no file', L.aliasRow(toy, null, 'lax'), null); }
+// A country or region typed whole: its biggest towns, before any prefix (biggestThere).
+{ const names = (q) => L.matchPlaces(shipped.places, q, 8, aliases).map((p) => p[0]);
+  for (const [q, want] of [['japan', 'Tokyo, Japan'], ['Japan', 'Tokyo, Japan'], ['india', 'Mumbai, Maharashtra, India'],
+    ['china', 'Shanghai, China'], ['canada', 'Toronto, Ontario, Canada'], ['england', 'London, England, United Kingdom'],
+    ['hawaii', 'Honolulu, Hawaii, United States'], ['texas', 'Houston, Texas, United States'],
+    ['new south wales', 'Sydney, New South Wales, Australia'], ['uk', 'London, England, United Kingdom']]) eq(`"${q}" offers its biggest town`, top(q), want);
+  eq('"india" still offers Indianapolis, after five Indian towns', names('india').indexOf('Indianapolis'), 5);
+  eq('"india" lists five Indian towns, no more', L.matchPlaces(shipped.places, 'india', 8, aliases).filter((p) => p[L.P.CC] === 'India').length, L.THERE_MAX);
+  eq('"georgia" is the country and the state, by size', names('georgia').slice(0, 3), ['Tbilisi', 'Atlanta', 'Columbus']);
+  eq('"ind" is still a prefix search', top('ind'), 'Indianapolis, Indiana, United States');
+  eq('"victoria" is still eight Victorias', names('victoria'), Array(8).fill('Victoria'));
+  eq('"japan, asia" finds nothing', L.matchPlaces(shipped.places, 'japan, asia', 8, aliases).length, 0);
+  eq('the most there is five', L.THERE_MAX, 5);
+  const toy = [['Big', 'Ruritania', 'X', 0, 0, 9, 0], ['Ruritania', 'Y', 'Z', 0, 0, 8, 0], ['Ruritanian Falls', 'Q', 'Z', 0, 0, 7, 0], ['Ruritania Bay', 'Ruritania', 'X', 0, 0, 2, 0], ['Small', 'Ruritania', 'X', 0, 0, 1, 0]];
+  eq('toy: the town called that, then the region, then prefixes', L.matchPlaces(toy, 'ruritania').map((p) => p[0]), ['Ruritania', 'Big', 'Ruritania Bay', 'Small', 'Ruritanian Falls']);
+  eq('toy: a prefix of the region is not the region', L.matchPlaces(toy, 'rurit').map((p) => p[0]), ['Ruritania', 'Ruritanian Falls', 'Ruritania Bay']);
+  eq('link: a country takes its biggest town', L.placeLabel(L.placeForLink(shipped.places, 'Japan', aliases)), 'Tokyo, Japan'); }
 eq('every fact label round-trips', facts.pairs.every((f) => L.placeLabel(L.placeByLabel(shipped.places, f.from)) === f.from
   && L.placeLabel(L.placeByLabel(shipped.places, f.to)) === f.to), true);
 eq('biggest town in a zone', L.placeLabel(L.biggestIn(shipped.places, shipped.zones, 'Europe/London')), 'London, England, United Kingdom');
