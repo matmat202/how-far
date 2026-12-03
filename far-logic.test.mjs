@@ -462,6 +462,15 @@ eq('an alias still honours the region after the comma', top('lax, japan') === 'L
   const toy = [['Big', 'Ruritania', 'X', 0, 0, 9, 0], ['Ruritania', 'Y', 'Z', 0, 0, 8, 0], ['Ruritanian Falls', 'Q', 'Z', 0, 0, 7, 0], ['Ruritania Bay', 'Ruritania', 'X', 0, 0, 2, 0], ['Small', 'Ruritania', 'X', 0, 0, 1, 0]];
   eq('toy: the town called that, then the region, then prefixes', L.matchPlaces(toy, 'ruritania').map((p) => p[0]), ['Ruritania', 'Big', 'Ruritania Bay', 'Small', 'Ruritanian Falls']);
   eq('toy: a prefix of the region is not the region', L.matchPlaces(toy, 'rurit').map((p) => p[0]), ['Ruritania', 'Ruritanian Falls', 'Ruritania Bay']);
+  for (const [q, want] of [['usa', 'New York City, New York, United States'], ['america', 'New York City, New York, United States'],
+    ['netherlands', 'Rotterdam, South Holland, The Netherlands'], ['burma', 'Yangon, Myanmar'], ['czech republic', 'Prague, Czechia'],
+    ['great britain', 'London, England, United Kingdom'], ['holland', 'Holland, Michigan, United States']]) eq(`"${q}" offers ${want}`, top(q), want);
+  eq('"korea" is two countries, so neither', L.matchPlaces(shipped.places, 'korea', 8, aliases).length, 0);
+  eq('"usa" still offers Concord, after the country', names('usa').filter((n) => n === 'Concord').length, 1);
+  eq('"amsterdam, holland" reads it as a region', top('amsterdam, holland'), 'Amsterdam, North Holland, The Netherlands');
+  { const al = { n: 5, aliases: { ruritania: 3 } };
+    eq('toy: an alias inside the country is listed once, with the country', L.matchPlaces(toy, 'ruritania', 8, al).map((p) => p[0]), ['Ruritania', 'Big', 'Ruritania Bay', 'Small', 'Ruritanian Falls']);
+    eq('toy: an alias outside it comes after the country', L.matchPlaces(toy, 'ruritania', 8, { n: 5, aliases: { ruritania: 2 } }).map((p) => p[0]), ['Ruritania', 'Big', 'Ruritania Bay', 'Small', 'Ruritanian Falls']); }
   eq('link: a country takes its biggest town', L.placeLabel(L.placeForLink(shipped.places, 'Japan', aliases)), 'Tokyo, Japan'); }
 eq('every fact label round-trips', facts.pairs.every((f) => L.placeLabel(L.placeByLabel(shipped.places, f.from)) === f.from
   && L.placeLabel(L.placeByLabel(shipped.places, f.to)) === f.to), true);

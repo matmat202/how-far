@@ -503,7 +503,11 @@ const US_STATES = {
   tn: 'tennessee', tx: 'texas', ut: 'utah', vt: 'vermont', va: 'virginia', wa: 'washington',
   wv: 'west virginia', wi: 'wisconsin', wy: 'wyoming',
 };
-const COUNTRY_SHORT = { uk: 'united kingdom', gb: 'united kingdom', us: 'united states', usa: 'united states', uae: 'united arab emirates' };
+// Also the other names people type for a country GeoNames spells otherwise ("korea" is left
+// out: there are two).
+const COUNTRY_SHORT = { uk: 'united kingdom', gb: 'united kingdom', britain: 'united kingdom', 'great britain': 'united kingdom',
+  us: 'united states', usa: 'united states', america: 'united states', uae: 'united arab emirates',
+  netherlands: 'the netherlands', holland: 'the netherlands', burma: 'myanmar', 'czech republic': 'czechia' };
 
 // Canada Post provincial symbols and the Australia Post state abbreviations. Unlike most
 // USPS codes these are mostly NOT a prefix of the name GeoNames carries, so the
@@ -539,16 +543,16 @@ function matchParts(places, q, limit, aliases) {
     (n === head ? exact : prefix).push(p);
     if (exact.length >= limit) break;
   }
+  const there = rest.length ? [] : biggestThere(places, head).filter((p) => !exact.includes(p));
   const a = aliasRow(places, aliases, q);
-  const also = a && inRest(a) && !exact.includes(a) ? [a] : [];
-  const there = rest.length ? [] : biggestThere(places, head).filter((p) => !exact.includes(p) && p !== a);
-  return exact.concat(also, there, prefix.filter((p) => p !== a && !there.includes(p))).slice(0, limit);
+  const also = a && inRest(a) && !exact.includes(a) && !there.includes(a) ? [a] : [];
+  return exact.concat(there, also, prefix.filter((p) => p !== a && !there.includes(p))).slice(0, limit);
 }
 
 // A country or region typed whole ("japan", "england", "hawaii", "usa") is no town's name, so
 // it found nothing, or worse a prefix: "india" offered Indianapolis, "china" Chinandega,
 // "canada" Cañada de Gómez. Its biggest towns now come after the towns really called that
-// and before the prefixes. Whole names only: "ind" stays a prefix search.
+// and before an alias ("usa" is also Concord's airport code) and the prefixes. Whole names only: "ind" stays a prefix search.
 export const THERE_MAX = 5;
 function biggestThere(places, head) {
   const out = [];
