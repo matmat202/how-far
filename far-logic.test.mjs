@@ -672,6 +672,23 @@ ok('flown extra never falls as the trip gets longer',
   eq('region: a longitude past 180 is wrapped', L.regionAt(tw, pt(5, 385)), { words: 'the Testlands', country: 'Testland', sea: false });
   eq('region: a sea wins over a country it overlaps', L.regionAt({ seas: tw.seas, lands: [['X', 'X', [sq]]] }, pt(2, 2)).words, 'the Test Sea');
   eq('region: no file, no region', L.regionAt(null, pt(2, 2)), null);
+  // The ray-cast's own edges (2026-12-03). bin/mutwatch found three survivors in inRing
+  // and regionAt, all reading "same" only because the sweep never loaded where.json and so
+  // never called either. Once it did, two of the three changed the answer.
+  // A ray is cast to the RIGHT, and an edge crossing exactly at x is not to its right: so
+  // `x < crossing` and `x <= crossing` part on the one point that sits on an edge, and they
+  // part in BOTH directions -- the left edge of a square is inside it, the right edge out.
+  eq('ring: a point exactly on the left edge is inside', L.inRing(sq, 0, 5), true);
+  eq('ring: a point exactly on the right edge is outside', L.inRing(sq, 10, 5), false);
+  // regionAt projects a point with wrapLon(lon, 0) -- centred on Greenwich, so the seam is
+  // the dateline. Any other centre moves the seam onto inhabited longitudes: a centre of 1
+  // sends everything in [-180, -179) out to [180, 181), off the end of every ring there is.
+  {
+    const anti = { seas: [['the Test Strait', [[-180, -5, -179, -5, -179, 5, -180, 5]]]], lands: [] };
+    const got = { words: 'the Test Strait', country: null, sea: true };
+    eq('region: the wrap seam is the dateline, not a degree east of it', L.regionAt(anti, pt(0, -179.5)), got);
+    eq('region: and the same point named the long way round', L.regionAt(anti, pt(0, 180.5)), got);
+  }
   // The ocean halves follow the point's own hemisphere, not the simplified ring's edge.
   const ocean = { seas: [['the South Pacific Ocean', [[-10, -10, 10, -10, 10, 10, -10, 10]]]], lands: [] };
   eq('region: just north of the equator is North', L.regionAt(ocean, pt(0.1, 0)).words, 'the North Pacific Ocean');
