@@ -82,6 +82,43 @@ for (const f of facts.aimed) {
   eq(`${tag}: the compass word`, L.compass(m.bearing), L.compass(f.bearing));
 }
 ok('aimed pairs to check', facts.aimed.length >= 4);
+// Mutants in the aim that survive, and why. The reason recorded here until 2026-12-04 was that
+// direct()'s longitude-series signs and constants (L65) and its u2^3 constant (L67) "move an
+// answer by at most 0.06 mm while the page already sits up to 0.07 mm from GeographicLib, which
+// is Vincenty's own series error". THAT ARGUMENT DOES NOT SUPPORT THE ACCEPTANCE, on two counts.
+// It cited a GeographicLib comparison nothing in this repository reproduces; and, fatally, it is
+// an argument about the DISTANCE being used to license the BEARING. test/aim-witness.mjs
+// measures both over 800 antipodal and near-antipodal pairs and shows the two are unrelated:
+// the control mutants move the distance by 4.6e-4 mm -- eighty times LESS than the largest
+// accepted survivor, at 3.6e-2 mm -- and still swing the arrow 180 degrees on 60 and 135 pairs.
+// A small millimetre figure is therefore no evidence at all that the compass word holds.
+//
+// They are accepted on the measurement that does bear on it: over those same 800 pairs not one
+// of the eight moves a compass word, the largest bearing change among them being 3.8e-8 degrees.
+// Run `node projects/how-far/test/aim-witness.mjs` to re-measure; it carries the two known
+// flippers as live controls and fails if an accepted survivor ever starts flipping, or if a
+// control stops.
+//
+// The search loop (L85-L89) was recorded on 2026-12-04 as the same kind of thing -- "moves it by
+// at most 0.0008 mm" -- AND THAT WAS WRONG, caught the same day by a sweep that hashes only what
+// the page shows (test/render-sweep.mjs). Four of them change the COMPASS WORD the page prints.
+// Dropping the loop's first start index (k = 0 -> 1) prints "south" where the page prints "north"
+// on 24 of 252 antipodal pairs, with the distance identical to the last float digit (0.0000 mm):
+// the error bound was about the DISTANCE, and the aim loop also decides the BEARING.
+//
+// They are still accepted, for a different and stronger reason: every one of those 24 pairs is an
+// EXACT antipode, where the geodesic is not unique -- every azimuth is a shortest path of the same
+// length -- so no azimuth is more right than another and which one Newton reaches first is
+// arbitrary. No near-antipode, where the geodesic IS unique, flips a word. The check below pins
+// the arbitrary choice rather than endorsing it, so the arrow on the map cannot silently turn
+// round under a refactor; if the loop is ever reordered deliberately, re-measure and move it.
+// Low and high latitude both: the start-index and spacing mutants flip the word near the equator,
+// while the 1e-6 -> 1e-7 tie margin flips it only from about 50 degrees out, so one pair does not
+// cover the loop.
+eq('an exact antipode aims north, by the first solution the loop reaches (arbitrary but pinned)',
+  [L.compass(L.measure(pt(-7.5, -180), pt(7.5, 0)).bearing), L.compass(L.measure(pt(-7.5, 45.5), pt(7.5, -134.5)).bearing),
+    L.compass(L.measure(pt(-60, 180), pt(60, 0)).bearing), L.compass(L.measure(pt(-52.5, 45.5), pt(52.5, -134.5)).bearing)],
+  ['north', 'north', 'north', 'north']);
 
 for (const f of facts.long) {
   const m = L.measure(pt(...f.a), pt(...f.b));
@@ -256,6 +293,12 @@ eq('distances', [L.dist(8330.2213), L.dist(3.14), L.dist(0)], [{ km: '8,330 km',
 eq('hours and minutes', [L.hm(960), L.hm(345), L.hm(30), L.hm(-420), L.hm(1440)], ['16 h', '5 h 45 min', '30 min', '7 h', '24 h']);
 eq('coordinates', L.coord(pt(48.5526, -171.97517)), '48.6° N, 172.0° W');
 eq('coordinates south and east', L.coord(pt(-27.1671, 59.19293)), '27.2° S, 59.2° E');
+// Every fixture above sat more than a degree from both hemisphere lines, so `v >= 0` -> `v > 0`
+// and `0` -> `1` both survived (2026-12-04): exactly zero is N and E, and inside the first degree
+// the sign still decides.
+eq('coordinates on the equator and the prime meridian', L.coord(pt(0, 0)), '0.0° N, 0.0° E');
+eq('coordinates inside the first degree', L.coord(pt(0.5, -0.5)), '0.5° N, 0.5° W');
+eq('coordinates inside the first degree, south and east', L.coord(pt(-0.5, 0.5)), '0.5° S, 0.5° E');
 eq('share of half the world', [L.ofHalf(Math.PI * L.R_KM), L.ofHalf(8330.2), L.ofHalf(0)], [100, 42, 0]);
 
 // --- time zones (offsets fixed by law on these dates) ------------------------------------
