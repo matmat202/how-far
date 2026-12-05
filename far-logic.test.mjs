@@ -574,6 +574,23 @@ ok('flown extra never falls as the trip gets longer',
   near('wind: the same westerly flying back', L.windMinutes(km, legs, west100, true), (km / (L.WIND_TAS - 100) - km / L.WIND_TAS) * 60, 1e-9);
   near('wind: a pure crosswind is zero', L.windMinutes(km, legs, legs.map(() => ({ speed: 100, from: 0 }))), 0, 1e-9);
   ok('wind: an easterly slows the eastbound leg', L.windMinutes(km, legs, legs.map(() => ({ speed: 100, from: 90 }))) > 0);
+  // The two mutants in windMinutes that pins.json licenses via differs_ok, and why. They are
+  // `legs[i].track + 180 -> - 180` (L342) and `(from + 180 - track) -> (from - 180 - track)`
+  // (L343). Both are the SAME identity twice over: +180 and -180 degrees name the same angle,
+  // and cos is periodic in 360, so each mutant computes the same real number as the original.
+  // No test can kill either, and no test should pretend to: a check written to "cover" them
+  // would assert an equality that holds by arithmetic and would be green on any code at all.
+  //
+  // What was NOT known until 2026-12-05 is whether the floating-point residue is small enough
+  // to leave the page's words alone -- and the two sections of test/aim-witness.mjs written
+  // before it cannot say, because they measure the distance and the compass word, while what
+  // these two lines feed is the flight-time SENTENCE (windMinutes -> windWords). Its third
+  // section measures that, over 314 wind fields (155 real August-2025 250 hPa fields from
+  // test/wind-days.json on five US routes, plus a direction-and-speed sweep on four
+  // intercontinental ones): both move the minutes by at most 2.1e-13 and change 0 of 314
+  // printed sentences. A sentence does move at 1e-4 relative on each leg's air time (0.157
+  // min, 34 of 314) and stops moving at 1e-5 (0.0157 min, 0 of 314), so the residue sits nine
+  // decades below the floor. Run it to re-measure; it fails if either ever starts moving one.
   eq('wind: null under WIND_MIN_KM, on a short list, or a missing value', [
     L.windMinutes(L.WIND_MIN_KM - 0.1, legs, calm), L.windMinutes(km, legs, calm.slice(1)),
     L.windMinutes(km, legs, [...calm.slice(1), { speed: null, from: 270 }])], [null, null, null]);
