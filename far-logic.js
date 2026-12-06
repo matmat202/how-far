@@ -591,16 +591,26 @@ function regionFits(p, r) {
   return false;
 }
 
+// GeoNames spells the same first word both ways: "St. Louis" and "Saint Paul", "Fort Wayne"
+// but no "Ft.", so "saint louis" missed St. Louis and "ft lauderdale" found nothing. Both
+// sides compare with the first word written out, but only once another word follows, so
+// "st" alone still reaches Stockholm. "pt" is left alone: Port or Point.
+const LEAD = { st: 'saint', ste: 'sainte', mt: 'mount', ft: 'fort' };
+export function leadOut(n) {
+  const i = n.indexOf(' ');
+  return i > 0 && LEAD[n.slice(0, i)] ? LEAD[n.slice(0, i)] + n.slice(i) : n;
+}
 function matchParts(places, q, limit, aliases) {
   const [head, ...rest] = String(q).split(',').map(fold);
   if (!head) return [];
   const inRest = (p) => !rest.some((r) => r && !regionFits(p, r));
+  const lead = leadOut(head);
   const exact = [], prefix = [];
   for (const p of places) {
-    const n = fold(p[P.NAME]);
-    if (!n.startsWith(head)) continue;
+    const n = fold(p[P.NAME]), ln = leadOut(n);
+    if (!n.startsWith(head) && !ln.startsWith(lead)) continue;
     if (!inRest(p)) continue;
-    (n === head ? exact : prefix).push(p);
+    (n === head || ln === lead ? exact : prefix).push(p);
     if (exact.length >= limit) break;
   }
   const there = rest.length ? [] : biggestThere(places, head).filter((p) => !exact.includes(p));

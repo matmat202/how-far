@@ -431,6 +431,26 @@ eq('a step of 180.5° is a crossing', L.splitAtDateLine([[90, 0], [-90.5, 1]]).l
 eq('"tromso" finds Tromsø', L.placeLabel(L.matchPlaces(shipped.places, 'tromso')[0]), 'Tromsø, Troms, Norway');
 eq('"wellington, new" finds the capital', L.placeLabel(L.matchPlaces(shipped.places, 'wellington, new')[0]), 'Wellington, Wellington Region, New Zealand');
 
+// --- St./Saint, Mt./Mount, Ft./Fort: GeoNames writes both, people type both -------------
+{
+  const top1 = (q) => { const m = L.matchPlaces(shipped.places, q); return m.length ? L.placeLabel(m[0]) : 'none'; };
+  for (const [q, want] of [['saint louis', 'St. Louis, Missouri, United States'], ['st louis', 'St. Louis, Missouri, United States'],
+    ['saint petersburg fl', 'St. Petersburg, Florida, United States'], ['st paul', 'Saint Paul, Minnesota, United States'],
+    ['ft lauderdale', 'Fort Lauderdale, Florida, United States'], ['ft myers', 'Fort Myers, Florida, United States'],
+    ['mt pleasant', 'Mount Pleasant, South Carolina, United States'], ['ste foy', 'Sainte-Foy-lès-Lyon, Auvergne-Rhône-Alpes, France']]) {
+    eq(`"${q}" finds ${want.split(',')[0]}`, top1(q), want);
+  }
+  // Written out only when another word follows: a lone "st" or "mt" is still a prefix search.
+  eq('"st" alone still starts Stockholm', top1('st'), 'Stockholm, Sweden');
+  eq('"mt" alone still starts Mthatha', top1('mt'), 'Mthatha, Eastern Cape, South Africa');
+  eq('leadOut: only a whole first word, only before another', ['st louis', 'st', 'mtx', 'stu art', 'pt elizabeth', 'a st b'].map(L.leadOut),
+    ['saint louis', 'st', 'mtx', 'stu art', 'pt elizabeth', 'a st b']);
+  // The written-out form is an exact match too: "saint louis" puts the 280k St. Louis ahead of
+  // Saint-Louis, Senegal (254k), by size, not behind it as a prefix.
+  eq('an abbreviated name matches whole, so size decides', L.matchPlaces(shipped.places, 'saint louis', 2).map((p) => p[2]), ['United States', 'Senegal']);
+  eq('"st john": the exact Saint John before the prefix St. John\'s', L.matchPlaces(shipped.places, 'st john', 2).map((p) => p[0]), ['Saint John', "St. John's"]);
+}
+
 // --- the region without a comma, US state codes, short country names ---------------------
 const first = (q) => { const m = L.matchPlaces(shipped.places, q); return m.length ? L.placeLabel(m[0]) : 'none'; };
 for (const [q, want] of [['paris france', 'Paris, Île-de-France, France'], ['austin tx', 'Austin, Texas, United States'],
