@@ -380,8 +380,11 @@ export const ofHalf = (km) => Math.round((km / (Math.PI * R_KM)) * 100);
 // ---- time zones ----------------------------------------------------------------------
 
 // Minutes east of UTC in a zone at an instant, from Intl ("GMT+5:45", "GMT-07:00", "GMT").
+// One formatter per zone: the gap scan below asks about 900 times per route.
+const OFFSET_FMT = new Map();
 export function offsetMin(tz, ms) {
-  const part = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }).formatToParts(new Date(ms))
+  if (!OFFSET_FMT.has(tz)) OFFSET_FMT.set(tz, new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }));
+  const part = OFFSET_FMT.get(tz).formatToParts(new Date(ms))
     .find((p) => p.type === 'timeZoneName').value;
   const m = /GMT([+-])(\d{1,2})(?::(\d{2}))?/.exec(part);
   return m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0)) : 0;
@@ -394,6 +397,63 @@ export function diffWords(a, b, ms) {
   const d = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
   if (!d) return { min: 0, text: `${short(b.label)} and ${short(a.label)} keep the same time.` };
   return { min: d, text: `${short(b.label)} is ${hm(d)} ${d > 0 ? 'ahead of' : 'behind'} ${short(a.label)}.` };
+}
+
+// When the gap between the two clocks next changes, by the zone rules the browser carries.
+// Each zone is sampled once a day for a year and every step found is pinned to the minute.
+// Steps less than two days apart are one event: New York and Los Angeles change three hours
+// apart on the same night, which moves their gap for those three hours and for nobody else.
+export const DAY_MS = 86400000, GAP_DAYS = 366, GAP_GROUP_MS = 2 * DAY_MS;
+function zoneSteps(tz, ms, days) {
+  const out = [];
+  let prev = offsetMin(tz, ms);
+  for (let i = 1; i <= days; i++) {
+    const t = ms + i * DAY_MS, o = offsetMin(tz, t);
+    if (o === prev) continue;
+    // On whole minutes, so the step lands exactly: zones change on the minute.
+    let lo = Math.floor((t - DAY_MS) / 60000) * 60000, hi = Math.ceil(t / 60000) * 60000;
+    while (hi - lo > 60000) { const mid = lo + Math.floor((hi - lo) / 120000) * 60000; if (offsetMin(tz, mid) === prev) lo = mid; else hi = mid; }
+    out.push({ tz, at: hi, from: prev, to: o });
+    prev = o;
+  }
+  return out;
+}
+export function gapChanges(a, b, ms, days = GAP_DAYS) {
+  const steps = [...zoneSteps(a.tz, ms, days).map((s) => ({ ...s, who: a })), ...zoneSteps(b.tz, ms, days).map((s) => ({ ...s, who: b }))]
+    .sort((x, y) => x.at - y.at);
+  const groups = [];
+  for (const s of steps) {
+    const g = groups.at(-1);
+    if (g && s.at - g[0].at < GAP_GROUP_MS) g.push(s); else groups.push([s]);
+  }
+  let gap = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
+  const changes = [];
+  for (const g of groups) {
+    const t = g.at(-1).at, next = offsetMin(b.tz, t) - offsetMin(a.tz, t);
+    if (next === gap) continue;
+    changes.push({ at: g[0].at, gap: next, steps: g });
+    gap = next;
+  }
+  return { steps: steps.length, changes };
+}
+const onDay = (at, tz, ms) => {
+  const y = (t) => new Date(t).toLocaleDateString('en-US', { timeZone: tz, year: 'numeric' });
+  return new Date(at).toLocaleDateString('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', ...(y(at) !== y(ms) ? { year: 'numeric' } : {}) });
+};
+// "From Sun, Mar 28, when London's clocks go forward, Sydney will be 10 h ahead; from …"
+export function gapWords(a, b, ms) {
+  if (a.tz === b.tz) return '';
+  const { steps, changes } = gapChanges(a, b, ms);
+  const A = short(a.label), B = short(b.label);
+  if (!steps) return `Neither ${A} nor ${B} changes its clocks, so this holds all year.`;
+  if (!changes.length) return `${A} and ${B} change their clocks on the same nights, so this holds all year.`;
+  const say = (c, i) => {
+    const who = [...new Map(c.steps.map((s) => [s.who.label, s])).values()];
+    const s0 = who[0], own = who.length > 1 ? `${A}'s and ${B}'s clocks change` : `${short(s0.who.label)}'s ${i ? '' : 'clocks '}go ${s0.to > s0.from ? 'forward' : 'back'}`;
+    const gap = c.gap ? `${i ? '' : `${B} will be `}${hm(c.gap)} ${c.gap > 0 ? 'ahead' : 'behind'}` : (i ? 'the same time' : 'the two will keep the same time');
+    return `${i ? 'from' : 'From'} ${onDay(c.at, s0.tz, ms)}, when ${own}, ${gap}`;
+  };
+  return `${changes.slice(0, 2).map(say).join('; ')}.`;
 }
 
 // The shift a body clock makes, from a clock difference in minutes: a day is a full turn,

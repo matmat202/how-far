@@ -355,6 +355,40 @@ const apia = L.clock(oct27, 'Pacific/Apia'), pago = L.clock(oct27, 'Pacific/Pago
 eq('the same clock on different days', [apia.time === pago.time, apia.day, pago.day], [true, 'Wed', 'Tue']);
 eq('a clock reading', L.clock(Date.UTC(2026, 9, 27, 16, 41), 'America/Los_Angeles'), { time: '9:41 AM', day: 'Tue' });
 
+// --- the next change in the gap (the dates are law: US 2nd Sunday of March and 1st of November
+// at 2:00 local, EU last Sundays of March and October at 01:00 UTC, NSW 1st Sundays of April and
+// October, NZ last Sunday of September and 1st of April, Iran none since 2022) ---------------
+{
+  const dec5 = Date.UTC(2026, 11, 5, 23, 47), syd = { label: 'Sydney, New South Wales, Australia', tz: 'Australia/Sydney' };
+  const akl = { label: 'Auckland, Auckland, New Zealand', tz: 'Pacific/Auckland' }, phx = { label: 'Phoenix, Arizona, United States', tz: 'America/Phoenix' };
+  const at = (g) => g.changes.map((c) => [new Date(c.at).toISOString().slice(0, 16), c.gap]);
+  eq('London -> Sydney: two changes, each pinned to its minute', at(L.gapChanges(ldn, syd, dec5)), [['2027-03-28T01:00', 600], ['2027-04-03T16:00', 540], ['2027-10-02T16:00', 600], ['2027-10-31T01:00', 660]]);
+  eq('London -> Sydney: the words', L.gapWords(ldn, syd, dec5),
+    "From Sun, Mar 28, 2027, when London's clocks go forward, Sydney will be 10 h ahead; from Sun, Apr 4, 2027, when Sydney's go back, 9 h ahead.");
+  eq('Palo Alto -> Tokyo: US spring and autumn, 2 a.m. Pacific', at(L.gapChanges(pa, tk, dec5)), [['2027-03-14T10:00', 960], ['2027-11-07T09:00', 1020]]);
+  eq('the year is said only when it is not this one', L.gapWords(pa, tk, jul1),
+    "From Sun, Nov 1, when Palo Alto's clocks go back, Tokyo will be 17 h ahead; from Sun, Mar 14, 2027, when Palo Alto's go forward, 16 h ahead.");
+  eq('the other way round it is behind', L.gapWords(tk, pa, dec5).split(';')[0], "From Sun, Mar 14, 2027, when Palo Alto's clocks go forward, Palo Alto will be 16 h behind");
+  eq('Phoenix keeps no summer time, so Palo Alto catches it up', L.gapWords(phx, pa, dec5),
+    "From Sun, Mar 14, 2027, when Palo Alto's clocks go forward, the two will keep the same time; from Sun, Nov 7, 2027, when Palo Alto's go back, 1 h behind.");
+  // New York and Los Angeles step three hours apart on one night: four steps, no change.
+  const nyPa = L.gapChanges(ny, pa, dec5);
+  eq('New York and Palo Alto: four steps, no change to the gap', [nyPa.steps, nyPa.changes.length], [4, 0]);
+  eq('  and the words say why it holds', L.gapWords(ny, pa, dec5), 'New York City and Palo Alto change their clocks on the same nights, so this holds all year.');
+  eq('London and Paris step in the same minute', L.gapWords(ldn, { label: 'Paris, France', tz: 'Europe/Paris' }, dec5), 'London and Paris change their clocks on the same nights, so this holds all year.');
+  // Sydney and Auckland both end summer time on Sun 4 Apr 2027, two hours apart; only the
+  // September and October steps move the gap.
+  eq('Sydney -> Auckland: the April night is not a change', at(L.gapChanges(syd, akl, dec5)), [['2027-09-25T14:00', 180], ['2027-10-02T16:00', 120]]);
+  eq('Tokyo and Singapore keep no summer time', [L.gapChanges(tk, { label: 'Singapore', tz: 'Asia/Singapore' }, dec5).steps, L.gapWords(tk, { label: 'Singapore', tz: 'Asia/Singapore' }, dec5)],
+    [0, 'Neither Tokyo nor Singapore changes its clocks, so this holds all year.']);
+  eq('Iran dropped summer time in 2022', L.gapChanges({ label: 'UTC', tz: 'UTC' }, { label: 'Tehran', tz: 'Asia/Tehran' }, dec5).steps, 0);
+  eq('one zone says nothing', L.gapWords(pa, sf, dec5), '');
+  // Lord Howe moves 30 min on Sydney's nights, so one night moves both and the gap.
+  const lh = L.gapWords(syd, { label: 'Lord Howe Island', tz: 'Australia/Lord_Howe' }, dec5);
+  eq('two towns stepping on one night are both named', lh, "From Sun, Apr 4, 2027, when Sydney's and Lord Howe Island's clocks change, Lord Howe Island will be 30 min ahead; from Sun, Oct 3, 2027, when Sydney's and Lord Howe Island's clocks change, the same time.");
+  eq('only the coming year is read', at(L.gapChanges(pa, tk, dec5, 100)), [['2027-03-14T10:00', 960]]);
+}
+
 // --- edges -----------------------------------------------------------------------------
 eq('the westerly belt is 25 to 60 degrees, both ends in', [24.9, 25, 60, 60.1, -25, -60].map(L.beltShare), [0, 0.5, 0.5, 0, 0.5, 0.5]);
 eq('flight time: 4,000 km is the last at 820 km/h', [L.flightMin(4000), L.flightMin(4100), L.flightMin(13000)], [340, 345, 940]);
@@ -534,7 +568,7 @@ ok('the land outline is a path', /^M-?\d/.test(land) && land.length > 20000, Str
   for (const m of [5, 45, 60, 125, 660, 680, 1440]) texts.push(L.hm(m));
   for (const k of [0, 3.1, 9.99, 1456, 8777]) { const d = L.dist(k); texts.push(d.km, d.mi); }
   for (const [x, y] of [[pa, ldn], [pa, tk], [pa, ny], [ldn, pa]]) {
-    texts.push(L.jetLag(x, y, nov2).text, L.diffWords(x, y, nov2).text);
+    texts.push(L.jetLag(x, y, nov2).text, L.diffWords(x, y, nov2).text, L.gapWords(x, y, nov2));
   }
   const bad = texts.filter((t) => loose.test(t));
   ok('unit-wrap: no number is followed by a breakable space before its unit', bad.length === 0, JSON.stringify(bad.slice(0, 3)));

@@ -28,9 +28,15 @@ function clocks() {
   }
   const d = L.diffWords(from, to, now);
   const day = L.clock(now, from.tz).day !== L.clock(now, to.tz).day ? ' It is a different day there right now.' : '';
-  $('diff').textContent = d.text + day;
-  $('jet').textContent = from.label === to.label ? '' : L.jetLag(from, to, now).text;
+  const same = from.label === to.label;
+  $('diff').textContent = same ? '' : d.text + day;
+  // The scan is a year of zone lookups, so it runs once an hour per pair, not every 20 s.
+  const gapKey = `${from.tz}|${to.tz}|${Math.floor(now / 3600000)}`;
+  if (gapKey !== gapFor) { gapFor = gapKey; gapText = L.gapWords(from, to, now); }
+  $('gap').textContent = same ? '' : gapText;
+  $('jet').textContent = same ? '' : L.jetLag(from, to, now).text;
 }
+let gapFor = '', gapText = '';
 
 function drawMap(a, b) {
   const { c, pts } = L.mapFrame(L.route(a, b)), v = L.mapView(pts, c), k = v.w / 360;
@@ -100,7 +106,6 @@ function draw() {
     $('headingSub').textContent = 'to set off in';
     drawMap(a, b);
     $('midNote').textContent = '';
-    $('diff').textContent = '';
     return;
   }
   const d = L.dist(m.km);
