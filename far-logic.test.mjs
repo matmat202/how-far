@@ -387,6 +387,21 @@ eq('a clock reading', L.clock(Date.UTC(2026, 9, 27, 16, 41), 'America/Los_Angele
   const lh = L.gapWords(syd, { label: 'Lord Howe Island', tz: 'Australia/Lord_Howe' }, dec5);
   eq('two towns stepping on one night are both named', lh, "From Sun, Apr 4, 2027, when Sydney's and Lord Howe Island's clocks change, Lord Howe Island will be 30 min ahead; from Sun, Oct 3, 2027, when Sydney's and Lord Howe Island's clocks change, the same time.");
   eq('only the coming year is read', at(L.gapChanges(pa, tk, dec5, 100)), [['2027-03-14T10:00', 960]]);
+  // Steps EXACTLY two days (GAP_GROUP_MS) apart are two events: Cairo goes back on Thu 28 Oct
+  // 2027 at 21:00Z and Beirut 48 h later, so for those two days Beirut is an hour ahead. The
+  // only such pair in the zone list (probed 2026-12-07); a `<=` grouping merged them and said
+  // nothing at all.
+  const cai = { label: 'Cairo, Cairo Governorate, Egypt', tz: 'Africa/Cairo' }, bey = { label: 'Beirut, Beyrouth, Lebanon', tz: 'Asia/Beirut' };
+  eq('Cairo -> Beirut: steps exactly two days apart are two changes', at(L.gapChanges(cai, bey, Date.UTC(2027, 9, 28, 20), 10)),
+    [['2027-10-28T21:00', 60], ['2027-10-30T21:00', 0]]);
+  // The year is read one sample a day, ms + 1 day .. ms + days: a step inside the first day
+  // and one inside the last are both found, and one half a day past the year is not.
+  const fwd = Date.UTC(2027, 2, 14, 10), D = 86400000;
+  eq('a step inside the first sampled day is found', at(L.gapChanges(pa, tk, fwd - 12 * 3600000, 1)), [['2027-03-14T10:00', 960]]);
+  eq('a step inside the last sampled day is found', at(L.gapChanges(pa, tk, fwd - 10 * D + 1800000, 10)), [['2027-03-14T10:00', 960]]);
+  eq('366 days: a step 365.98 days ahead is read', at(L.gapChanges(pa, tk, fwd - 366 * D + 1800000)), [['2026-11-01T09:00', 1020], ['2027-03-14T10:00', 960]]);
+  eq('  and one 366.5 days ahead is not', at(L.gapChanges(pa, tk, fwd - 366 * D - 12 * 3600000)), [['2026-11-01T09:00', 1020]]);
+  eq('the day and the grouping window are what they say', [L.DAY_MS, L.GAP_DAYS, L.GAP_GROUP_MS], [86400000, 366, 172800000]);
 }
 
 // --- edges -----------------------------------------------------------------------------
@@ -732,7 +747,7 @@ ok('flown extra never falls as the trip gets longer',
 // Before this, the second Hayes could be seen in the list but never picked, kept or shared:
 // every label resolved to the bigger one. Its own line, its own ?from=/?to= link.
 { const labels = shipped.places.map(L.placeLabel);
-  const dup = labels.filter((l, i) => labels.indexOf(l) !== i);
+  const seen = new Set(), dup = labels.filter((l) => seen.has(l) || !seen.add(l)); // a Set: indexOf here was O(n^2), 1.1 s of 2.9 per mutant
   eq('shipped: no two towns share a label', [dup.length, dup.slice(0, 3)], [0, []]);
   const hayes = L.matchPlaces(shipped.places, 'hayes, england').map(L.placeLabel).filter((l) => l.startsWith('Hayes'));
   eq('shipped: both Hayes listed, the smaller with its neighbour', hayes,
