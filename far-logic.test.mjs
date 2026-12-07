@@ -528,6 +528,13 @@ for (const [q, want] of [['dc', 'Washington, District of Columbia, United States
   ['silicon valley', 'San Jose, California, United States'],
   ['beantown', 'Boston, Massachusetts, United States']]) eq(`"${q}" finds ${want}`, top(q), want);
 eq('a hand alias still honours the region: "dc, canada"', top('dc, canada'), 'none, ');
+// "stanford" found only Stanford-le-Hope, Essex: Stanford, CA has no row in cities15000.
+// The alias puts Palo Alto (2.8 km from the campus) first and keeps the English town offered.
+{ const st = L.matchPlaces(shipped.places, 'stanford', 8, aliases).map(L.placeLabel);
+  eq('"stanford" offers Palo Alto first', st[0], 'Palo Alto, California, United States');
+  ok('"stanford" still offers Stanford-le-Hope', st.includes('Stanford-le-Hope, England, United Kingdom'), JSON.stringify(st));
+  eq('"Stanford University" finds Palo Alto', top('Stanford University'), 'Palo Alto, California, United States');
+  eq('"stanford-le-hope" is still the English town', top('stanford-le-hope'), 'Stanford-le-Hope, England, United Kingdom'); }
 eq('"washington" itself is still the town, not routed through the alias', top('washington'),
   'Washington, District of Columbia, United States');
 { const la = L.matchPlaces(shipped.places, 'la', 8, aliases).map(L.placeLabel);
