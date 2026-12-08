@@ -146,6 +146,7 @@ function combo(boxId, listId, onPick) {
   const close = () => { opts = []; active = -1; ul.hidden = true; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); };
   const drawOpts = () => {
     ul.replaceChildren();
+    if (opts.near && opts.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'No town spelled quite like that. Did you mean:'; ul.append(li); }
     opts.forEach((p, i) => {
       const li = document.createElement('li');
       li.id = `${listId}${i}`; li.setAttribute('role', 'option'); li.dataset.i = i;

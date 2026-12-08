@@ -443,7 +443,8 @@ eq('a crossing just east of 0 still closes at +180, at the right latitude', L.sp
 eq('a step of 180.5° is a crossing', L.splitAtDateLine([[90, 0], [-90.5, 1]]).length, 2);
 
 // --- places and the URL -----------------------------------------------------------------
-eq('"tromso" finds Tromsø', L.placeLabel(L.matchPlaces(shipped.places, 'tromso')[0]), 'Tromsø, Troms, Norway');
+// Found, not guessed: one slip from "tromsø" is also a guess, which would hide a fold that kept the ø.
+{ const m = L.matchPlaces(shipped.places, 'tromso'); eq('"tromso" finds Tromsø, not as a guess', [L.placeLabel(m[0]), m.near === true], ['Tromsø, Troms, Norway', false]); }
 eq('"wellington, new" finds the capital', L.placeLabel(L.matchPlaces(shipped.places, 'wellington, new')[0]), 'Wellington, Wellington Region, New Zealand');
 
 // --- St./Saint, Mt./Mount, Ft./Fort: GeoNames writes both, people type both -------------
@@ -464,6 +465,34 @@ eq('"wellington, new" finds the capital', L.placeLabel(L.matchPlaces(shipped.pla
   // Saint-Louis, Senegal (254k), by size, not behind it as a prefix.
   eq('an abbreviated name matches whole, so size decides', L.matchPlaces(shipped.places, 'saint louis', 2).map((p) => p[2]), ['United States', 'Senegal']);
   eq('"st john": the exact Saint John before the prefix St. John\'s', L.matchPlaces(shipped.places, 'st john', 2).map((p) => p[0]), ['Saint John', "St. John's"]);
+}
+
+// --- a typo finds the town it meant (2026-12-08: each of these found nothing) -------------
+{
+  const top = (q) => { const m = L.matchPlaces(shipped.places, q); return [m.near === true, m.length ? L.placeLabel(m[0]) : 'none']; };
+  for (const [q, want] of [['pairs', 'Paris, Île-de-France, France'], ['chicgo', 'Chicago, Illinois, United States'],
+    ['seatle', 'Seattle, Washington, United States'], ['los angles', 'Los Angeles, California, United States'],
+    ['new yrok', 'New York City, New York, United States'], ['sanfrancisco', 'San Francisco, California, United States'],
+    ['tokoy', 'Tokyo, Japan'], ['amsterdm', 'Amsterdam, North Holland, The Netherlands'],
+    ['philadlpia', 'Philadelphia, Pennsylvania, United States'], ['chicgo, il', 'Chicago, Illinois, United States'],
+    ['seatle wa', 'Seattle, Washington, United States']]) {
+    eq(`typo "${q}" offers ${want.split(',')[0]}, marked a guess`, top(q), [true, want]);
+  }
+  eq('a real name is not a guess', top('paris'), [false, 'Paris, Île-de-France, France']);
+  eq('nonsense still finds nothing', L.matchPlaces(shipped.places, 'xqzvw').length, 0);
+  eq('the region still has to fit a guess', L.matchPlaces(shipped.places, 'seatle, tx').map(L.placeLabel), []);
+  eq('four letters get no guess', L.matchPlaces(shipped.places, 'rmoe').length, 0);
+  eq('eight letters get one slip, not two', L.matchPlaces(shipped.places, 'brcelonx').length, 0);
+  eq('nine letters get two', L.placeLabel(L.matchPlaces(shipped.places, 'brcelonax')[0]), 'Barcelona, Catalonia, Spain');
+  eq('the guess thresholds', [L.NEAR_MIN, L.NEAR_TWO], [5, 9]);
+  // Fewest slips first; equal slips keep the list's order (most populous first), both ends.
+  const rows = [['Qwertz', '', 'X', 0, 0, 3, 0], ['Qwerta', '', 'X', 0, 0, 2, 0], ['Qwe Rty', '', 'X', 0, 0, 1, 0]];
+  eq('fewest slips first, then size', L.matchPlaces(rows, 'qwerty').map((p) => p[0]), ['Qwe Rty', 'Qwertz', 'Qwerta']);
+  eq('fewest slips first, other input order', L.matchPlaces([rows[1], rows[2], rows[0]], 'qwerty').map((p) => p[0]), ['Qwe Rty', 'Qwerta', 'Qwertz']);
+  eq('the limit holds for guesses', L.matchPlaces(rows, 'qwerty', 2).length, 2);
+  // slips: to the closest START of the name, a swap is one slip, and past k it stops at k + 1.
+  eq('slips', [L.slips('tokoy', 'tokyo', 2), L.slips('chicgo', 'chicago', 2), L.slips('amst', 'amsterdam', 2),
+    L.slips('abc', 'xyz', 1), L.slips('abcd', 'xbcd', 2), L.slips('ab', 'ba', 0), L.slips('', 'abc', 1)], [1, 1, 0, 2, 1, 1, 0]);
 }
 
 // --- the region without a comma, US state codes, short country names ---------------------

@@ -547,7 +547,61 @@ export function matchPlaces(places, q, limit = 8, aliases = null) {
     const more = matchParts(places, `${words.slice(0, i).join(' ')}, ${words.slice(i).join(' ')}`, limit, aliases);
     if (more.length) return more;
   }
-  return found;
+  // Last words that name a region somewhere stay the region ("houston ab" must not
+  // become Houston, Texas, by counting "ab" as two slips).
+  if (!String(q).includes(',')) {
+    for (let i = words.length - 1; i >= 1; i--) {
+      const r = words.slice(i).join(' ');
+      if (places.some((p) => regionFits(p, r))) return nearMiss(places, `${words.slice(0, i).join(' ')}, ${r}`, limit);
+    }
+  }
+  return nearMiss(places, q, limit);
+}
+
+// A typo found nothing at all: "pairs", "chicgo", "seatle", "los angles", "new yrok" and
+// "sanfrancisco" each left an empty list (2026-12-08). Offer the towns whose name starts
+// within one slip of what was typed -- a letter missing, extra, wrong or two swapped,
+// spaces ignored -- two slips from nine letters on, none under five (four letters are one
+// slip from far too much), and none for a word of a country's name ("korea" is two). Fewest slips first, then the list's order; the array is marked
+// .near so the page can say these are guesses.
+export const NEAR_MIN = 5, NEAR_TWO = 9;
+function nearMiss(places, q, limit) {
+  const [head0, ...rest] = String(q).split(',').map(fold);
+  const head = (head0 || '').replace(/ /g, '');
+  const country = places.some((p) => fold(p[P.CC]).split(' ').includes(head0));
+  const k = country || head.length < NEAR_MIN ? 0 : head.length < NEAR_TWO ? 1 : 2;
+  const out = [];
+  if (k) {
+    for (const p of places) {
+      const n = squash(p[P.NAME]);
+      if (n.length < head.length - k) continue;
+      const d = slips(head, n.slice(0, head.length + k), k);
+      if (d <= k && !rest.some((r) => r && !regionFits(p, r))) out.push([d, p]);
+    }
+  }
+  const near = out.sort((x, y) => x[0] - y[0]).slice(0, limit).map(([, p]) => p);
+  near.near = true;
+  return near;
+}
+const squashCache = new Map();
+const squash = (s) => { if (!squashCache.has(s)) squashCache.set(s, fold(s).replace(/ /g, '')); return squashCache.get(s); };
+// Edits from q to the closest start of n (optimal string alignment), or k + 1 once past k.
+// A start longer than q by more than k is past k, so callers may cut n there first.
+export function slips(q, n, k) {
+  let prev2 = null, prev = Array.from({ length: n.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= q.length; i++) {
+    const row = [i];
+    let lo = i;
+    for (let j = 1; j <= n.length; j++) {
+      let v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (q[i - 1] === n[j - 1] ? 0 : 1));
+      if (prev2 && i > 1 && j > 1 && q[i - 1] === n[j - 2] && q[i - 2] === n[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      row.push(v);
+      if (v < lo) lo = v;
+    }
+    if (lo > k) return k + 1;
+    prev2 = prev; prev = row;
+  }
+  return Math.min(...prev);
 }
 
 // USPS state abbreviations, and DC (pe.usps.com, Publication 28, appendix B).
