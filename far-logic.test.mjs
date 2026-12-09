@@ -447,6 +447,21 @@ eq('a step of 180.5° is a crossing', L.splitAtDateLine([[90, 0], [-90.5, 1]]).l
 { const m = L.matchPlaces(shipped.places, 'tromso'); eq('"tromso" finds Tromsø, not as a guess', [L.placeLabel(m[0]), m.near === true], ['Tromsø, Troms, Norway', false]); }
 eq('"wellington, new" finds the capital', L.placeLabel(L.matchPlaces(shipped.places, 'wellington, new')[0]), 'Wellington, Wellington Region, New Zealand');
 
+// The comma is optional because a query that found nothing is retried with its last words as
+// the region, walking the split down to i = 1 (matchPlaces). A TWO-word query is the only shape
+// that reaches i = 1, and no test used one: on 2026-12-09 both 'i >= 1' -> 'i > 1' and '1' -> '2'
+// survived at a full 549/549. Losing that last turn is not cosmetic. A short name loses its town
+// outright -- nearMiss allows a head under NEAR_MIN no slips at all, so "oslo norway" found
+// NOTHING -- and a longer one is demoted from a find to a guess, so the page captions Paris
+// "did you mean". Both halves are asserted: the label AND the .near flag.
+{
+  const two = (q) => { const r = L.matchPlaces(shipped.places, q); return [r.length ? L.placeLabel(r[0]) : 'none', r.near === true]; };
+  eq('"oslo norway": a four-letter name keeps its town without the comma', two('oslo norway'), ['Oslo, Norway', false]);
+  eq('"lima peru": the same, where nearMiss cannot rescue it either', two('lima peru'), ['Lima, Lima Province, Peru', false]);
+  eq('"paris france": the i = 1 split is a find, not a near miss', two('paris france'), ['Paris, \u00cele-de-France, France', false]);
+  eq('"austin tx": one city word and a state code, found not guessed', two('austin tx'), ['Austin, Texas, United States', false]);
+}
+
 // --- St./Saint, Mt./Mount, Ft./Fort: GeoNames writes both, people type both -------------
 {
   const top1 = (q) => { const m = L.matchPlaces(shipped.places, q); return m.length ? L.placeLabel(m[0]) : 'none'; };
