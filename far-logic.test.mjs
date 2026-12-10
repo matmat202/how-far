@@ -11,7 +11,7 @@ let pass = 0, fail = 0;
 const ok = (name, cond, extra = '') => { if (cond) pass++; else { fail++; console.log(`FAIL ${name} ${extra}`); } };
 // Output glues numbers to units with U+00A0 (unit-wrap); the expectations below are written
 // with plain spaces for legibility, and the glue itself is pinned in its own section.
-const plain = (v) => JSON.parse(JSON.stringify(v).replace(/\u00a0/g, ' '));
+const plain = (v) => JSON.parse(JSON.stringify(v).replace(/\u00a0/g, ' ').replace(/\u2060/g, ''));
 const eq = (name, a, b) => ok(name, JSON.stringify(plain(a)) === JSON.stringify(b), `got ${JSON.stringify(a)} want ${JSON.stringify(b)}`);
 const near = (name, a, b, tol) => ok(name, Math.abs(a - b) <= tol, `got ${a} want ${b} ±${tol}`);
 const pt = (lat, lon) => ({ lat, lon });
@@ -365,6 +365,7 @@ eq('call: the worst gap, 12 h, still leaves two 2-hour pieces', win(720), [[[480
 eq('clock: midnight, noon, a minute before noon, wrapped both ways, a padded minute',
   [0, 720, 719, 1500, -60, 545, 1320].map(L.clockAt), ['12 AM', '12 PM', '11:59 AM', '1 AM', '11 PM', '9:05 AM', '10 PM']);
 ok('clock: the AM/PM is glued to its time', L.clockAt(480) === '8 AM', JSON.stringify(L.clockAt(480)));
+ok('span: the dash is glued to both ends', L.clockSpan([1260, 1320]) === '9\u2060–\u206010\u00a0PM' && L.clockSpan([1260, 1500]) === '9\u00a0PM\u2060–\u20601\u00a0AM', JSON.stringify([L.clockSpan([1260, 1320]), L.clockSpan([1260, 1500])]));
 eq('span: one AM/PM when both ends share it, both when they do not',
   [[480, 660], [1140, 1320], [1260, 1500], [690, 780], [0, 720]].map(L.clockSpan), ['8–11 AM', '7–10 PM', '9 PM–1 AM', '11:30 AM–1 PM', '12 AM–12 PM']);
 const kol = { label: 'Kolkata, West Bengal, India', tz: 'Asia/Kolkata' }, tok = { label: 'Tokyo, Japan', tz: 'Asia/Tokyo' };

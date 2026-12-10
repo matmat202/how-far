@@ -505,10 +505,12 @@ export function clockAt(min) {
   const m = ((Math.round(min) % 1440) + 1440) % 1440, h = Math.floor(m / 60), r = m % 60;
   return `${h % 12 || 12}${r ? `:${String(r).padStart(2, '0')}` : ''}${NB}${h < 12 ? 'AM' : 'PM'}`;
 }
-// "8–11 AM", "9 PM–1 AM": the AM/PM is said once when both ends share it.
+// "8–11 AM", "9 PM–1 AM": the AM/PM is said once when both ends share it. The dash is held
+// to both ends (U+2060): on a 390px phone "9–" ended one line and "10 PM" began the next.
+export const WJ = '\u2060', DASH = `${WJ}–${WJ}`;
 export function clockSpan([lo, hi]) {
   const x = clockAt(lo), y = clockAt(hi), xs = x.slice(-2);
-  return xs === y.slice(-2) ? `${x.slice(0, -3)}–${y}` : `${x}–${y}`;
+  return xs === y.slice(-2) ? `${x.slice(0, -3)}${DASH}${y}` : `${x}${DASH}${y}`;
 }
 export function callWords(a, b, ms) {
   const d = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
