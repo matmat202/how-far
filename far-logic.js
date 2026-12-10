@@ -486,6 +486,38 @@ export function jetLag(a, b, ms) {
   };
 }
 
+// When a call reaches both towns at a decent hour: between WAKE and SLEEP on both clocks,
+// at today's offsets. The windows are 14 h long and the circle 24 h, so some overlap is
+// always left (4 h at the worst, a 10 to 12 h gap); it can come in two pieces, morning in
+// one town and evening in the other, and a piece under MIN_CALL is not offered.
+export const WAKE = 8 * 60, SLEEP = 22 * 60, MIN_CALL = 60;
+export function callWindows(d) {
+  const out = [];
+  // Gaps run to 26 h (Kiritimati to Baker Island), so one turn of the day either way reaches them all.
+  for (let k = -1; k <= 1; k++) {
+    const lo = Math.max(WAKE, WAKE - d + 1440 * k), hi = Math.min(SLEEP, SLEEP - d + 1440 * k);
+    if (hi - lo >= MIN_CALL) out.push({ a: [lo, hi], b: [lo + d, hi + d] });
+  }
+  return out; // a later turn starts later, so the pieces come in order
+}
+// Minutes after midnight as "8 AM", "9:30 PM"; noon is 12 PM and midnight 12 AM.
+export function clockAt(min) {
+  const m = ((Math.round(min) % 1440) + 1440) % 1440, h = Math.floor(m / 60), r = m % 60;
+  return `${h % 12 || 12}${r ? `:${String(r).padStart(2, '0')}` : ''}${NB}${h < 12 ? 'AM' : 'PM'}`;
+}
+// "8–11 AM", "9 PM–1 AM": the AM/PM is said once when both ends share it.
+export function clockSpan([lo, hi]) {
+  const x = clockAt(lo), y = clockAt(hi), xs = x.slice(-2);
+  return xs === y.slice(-2) ? `${x.slice(0, -3)}–${y}` : `${x}–${y}`;
+}
+export function callWords(a, b, ms) {
+  const d = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
+  if (!(d % 1440)) return '';
+  const A = short(a.label), B = short(b.label);
+  const w = callWindows(d).map((c) => `${clockSpan(c.a)} in ${A} is ${clockSpan(c.b)} in ${B}`);
+  return `To call at a decent hour (8${NB}AM to 10${NB}PM in both): ${w.join('; or ')}.`;
+}
+
 // The clock in a zone: { time: "9:41 AM", day: "Tue" }.
 export function clock(ms, tz) {
   const o = { timeZone: tz };

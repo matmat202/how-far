@@ -34,6 +34,7 @@ function clocks() {
   const gapKey = `${from.tz}|${to.tz}|${Math.floor(now / 3600000)}`;
   if (gapKey !== gapFor) { gapFor = gapKey; gapText = L.gapWords(from, to, now); }
   $('gap').textContent = same ? '' : gapText;
+  $('call').textContent = same ? '' : L.callWords(from, to, now);
   $('jet').textContent = same ? '' : L.jetLag(from, to, now).text;
 }
 let gapFor = '', gapText = '';

@@ -347,6 +347,32 @@ eq('body shift past a day: Kiritimati (+14) to Pago Pago (-11) is 25 h', [1500, 
 eq('same zone: every number is zero', L.jetLag(pa, sf, oct27), { shift: 0, days: 0, back: 0, text: '' });
 const apiaLag = L.jetLag(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27);
 eq('a full turn: every number is zero', [apiaLag.shift, apiaLag.days, apiaLag.back], [0, 0, 0]);
+
+// --- hours to call: 8 AM to 10 PM on both clocks (2026-12-10) ---------------------------
+// Worked by hand, not by the module: London (GMT) to Sydney in summer (GMT+11) is 8-11 AM in
+// London against 7-10 PM in Sydney, and 9-10 PM in London against 8-9 AM next day there.
+const win = (d) => L.callWindows(d).map((c) => [c.a, c.b]);
+eq('call: 11 h ahead comes in two pieces, the evening one exactly an hour', win(660), [[[480, 660], [1140, 1320]], [[1260, 1320], [1920, 1980]]]);
+eq('call: 11 h behind is the mirror', win(-660), [[[480, 540], [-180, -120]], [[1140, 1320], [480, 660]]]);
+// Kolkata to New York, 10 h 30 min behind: the morning piece is 30 min and not offered.
+eq('call: a half-hour piece is dropped', win(-630), [[[1110, 1320], [480, 690]]]);
+eq('call: the same clock is the whole day', win(0), [[[480, 1320], [480, 1320]]]);
+eq('call: 3 h ahead', win(180), [[[480, 1140], [660, 1320]]]);
+// Past a day both ways (Kiritimati +14 to Pago Pago -11): only a turn of the day reaches them.
+eq('call: 25 h ahead is 1 h ahead', win(1500), [[[480, 1260], [1980, 2760]]]);
+eq('call: 25 h behind is 1 h behind', win(-1500), [[[540, 1320], [-960, -180]]]);
+eq('call: the worst gap, 12 h, still leaves two 2-hour pieces', win(720), [[[480, 600], [1200, 1320]], [[1200, 1320], [1920, 2040]]]);
+eq('clock: midnight, noon, a minute before noon, wrapped both ways, a padded minute',
+  [0, 720, 719, 1500, -60, 545, 1320].map(L.clockAt), ['12 AM', '12 PM', '11:59 AM', '1 AM', '11 PM', '9:05 AM', '10 PM']);
+ok('clock: the AM/PM is glued to its time', L.clockAt(480) === '8 AM', JSON.stringify(L.clockAt(480)));
+eq('span: one AM/PM when both ends share it, both when they do not',
+  [[480, 660], [1140, 1320], [1260, 1500], [690, 780], [0, 720]].map(L.clockSpan), ['8–11 AM', '7–10 PM', '9 PM–1 AM', '11:30 AM–1 PM', '12 AM–12 PM']);
+const kol = { label: 'Kolkata, West Bengal, India', tz: 'Asia/Kolkata' }, tok = { label: 'Tokyo, Japan', tz: 'Asia/Tokyo' };
+eq('call words: Kolkata -> Tokyo', L.callWords(kol, tok, oct27), 'To call at a decent hour (8 AM to 10 PM in both): 8 AM–6:30 PM in Kolkata is 11:30 AM–10 PM in Tokyo.');
+eq('call words: two pieces, joined by "or"', L.callWords({ label: 'London', tz: 'Etc/GMT' }, { label: 'Sydney', tz: 'Etc/GMT-11' }, oct27),
+  'To call at a decent hour (8 AM to 10 PM in both): 8–11 AM in London is 7–10 PM in Sydney; or 9–10 PM in London is 8–9 AM in Sydney.');
+eq('call words: the same zone says nothing', L.callWords(pa, sf, oct27), '');
+eq('call words: a full turn (Pago Pago -> Apia) says nothing', L.callWords(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27), '');
 const chi = L.jetLag(ny, { label: 'Chicago', tz: 'America/Chicago' }, nov2);
 eq('one zone: shifts, but no days either way', [chi.shift, chi.days, chi.back], [-60, 0, 0]);
 // Tehran is UTC+3:30 all year: 3.5 h east at 1 h a day rounds to 4 days, not 3.
