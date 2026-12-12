@@ -374,6 +374,33 @@ eq('call words: two pieces, joined by "or"', L.callWords({ label: 'London', tz: 
   'To call at a decent hour (8 AM to 10 PM in both): 8–11 AM in London is 7–10 PM in Sydney; or 9–10 PM in London is 8–9 AM in Sydney.');
 eq('call words: the same zone says nothing', L.callWords(pa, sf, oct27), '');
 eq('call words: a full turn (Pago Pago -> Apia) says nothing', L.callWords(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27), '');
+// --- working hours: 9 to 5 on both clocks (2026-12-12) -------------------------------------
+// Worked by hand. On 12 Dec 2026 Palo Alto is UTC-8 and Tokyo UTC+9: Tokyo's 9 AM is Palo Alto's
+// 4 PM the day before, so a Friday 4 PM call reaches Tokyo on Saturday. On 1 Jul Palo Alto is
+// UTC-7 and the two days only touch at Palo Alto's 5 PM, which is no overlap at all.
+const dec12 = Date.UTC(2026, 11, 12, 18), jul1w = Date.UTC(2026, 6, 1, 18);
+const W = (a, b, ms) => L.workWords(a, b, ms).replace(/ /g, ' ').replace(/⁠/g, '');
+const pa2 = { label: 'Palo Alto', tz: 'America/Los_Angeles' }, tok2 = { label: 'Tokyo', tz: 'Asia/Tokyo' };
+eq('work: Palo Alto -> Tokyo in winter, the next day', W(pa2, tok2, dec12),
+  'Working hours (9 to 5 in both) overlap 4–5 PM in Palo Alto, which is 9–10 AM the next day in Tokyo, so only Monday to Thursday in Palo Alto.');
+eq('work: Tokyo -> Palo Alto, the day before', W(tok2, pa2, dec12),
+  'Working hours (9 to 5 in both) overlap 9–10 AM in Tokyo, which is 4–5 PM the day before in Palo Alto, so only Tuesday to Friday in Tokyo.');
+eq('work: Palo Alto -> Tokyo in summer only touch', W(pa2, tok2, jul1w),
+  'Working hours (9 to 5 in both) never overlap: 9 AM in Tokyo is 5 PM in Palo Alto, and 9 AM in Palo Alto is 1 AM in Tokyo.');
+eq('work: London -> New York, the same day', W({ label: 'London', tz: 'Europe/London' }, { label: 'New York', tz: 'America/New_York' }, dec12),
+  'Working hours (9 to 5 in both) overlap 2–5 PM in London, which is 9 AM–12 PM in New York.');
+// Half an hour is still an overlap: Kolkata (UTC+5:30) is 7 h 30 min ahead of Fernando de Noronha (UTC-2).
+eq('work: half an hour is said', W({ label: 'Kolkata', tz: 'Asia/Kolkata' }, { label: 'Noronha', tz: 'America/Noronha' }, dec12),
+  'Working hours (9 to 5 in both) overlap 4:30–5 PM in Kolkata, which is 9–9:30 AM in Noronha.');
+eq('work: Kolkata -> New York never meet', W({ label: 'Kolkata', tz: 'Asia/Kolkata' }, { label: 'New York', tz: 'America/New_York' }, dec12),
+  'Working hours (9 to 5 in both) never overlap: 9 AM in New York is 7:30 PM in Kolkata, and 9 AM in Kolkata is 10:30 PM in New York.');
+// Auckland (UTC+13) to Honolulu (UTC-10) is 23 h behind: an hour ahead, a day back.
+eq('work: past a day, Auckland -> Honolulu', W({ label: 'Auckland', tz: 'Pacific/Auckland' }, { label: 'Honolulu', tz: 'Pacific/Honolulu' }, dec12),
+  'Working hours (9 to 5 in both) overlap 9 AM–4 PM in Auckland, which is 10 AM–5 PM the day before in Honolulu, so only Tuesday to Friday in Auckland.');
+eq('work: the same zone says nothing', L.workWords(pa, sf, oct27), '');
+eq('work: a full turn (Pago Pago -> Apia) says nothing', L.workWords(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27), '');
+eq('work: a 7 h 59 min gap leaves one minute', L.callWindows(479, L.WORK_START, L.WORK_END, 1).map((c) => c.a), [[540, 541]]);
+eq('work: an 8 h gap leaves none', L.callWindows(480, L.WORK_START, L.WORK_END, 1), []);
 const chi = L.jetLag(ny, { label: 'Chicago', tz: 'America/Chicago' }, nov2);
 eq('one zone: shifts, but no days either way', [chi.shift, chi.days, chi.back], [-60, 0, 0]);
 // Tehran is UTC+3:30 all year: 3.5 h east at 1 h a day rounds to 4 days, not 3.

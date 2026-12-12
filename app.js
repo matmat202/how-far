@@ -35,6 +35,7 @@ function clocks() {
   if (gapKey !== gapFor) { gapFor = gapKey; gapText = L.gapWords(from, to, now); }
   $('gap').textContent = same ? '' : gapText;
   $('call').textContent = same ? '' : L.callWords(from, to, now);
+  $('work').textContent = same ? '' : L.workWords(from, to, now);
   $('jet').textContent = same ? '' : L.jetLag(from, to, now).text;
 }
 let gapFor = '', gapText = '';

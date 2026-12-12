@@ -491,12 +491,12 @@ export function jetLag(a, b, ms) {
 // always left (4 h at the worst, a 10 to 12 h gap); it can come in two pieces, morning in
 // one town and evening in the other, and a piece under MIN_CALL is not offered.
 export const WAKE = 8 * 60, SLEEP = 22 * 60, MIN_CALL = 60;
-export function callWindows(d) {
+export function callWindows(d, wake = WAKE, sleep = SLEEP, least = MIN_CALL) {
   const out = [];
   // Gaps run to 26 h (Kiritimati to Baker Island), so one turn of the day either way reaches them all.
   for (let k = -1; k <= 1; k++) {
-    const lo = Math.max(WAKE, WAKE - d + 1440 * k), hi = Math.min(SLEEP, SLEEP - d + 1440 * k);
-    if (hi - lo >= MIN_CALL) out.push({ a: [lo, hi], b: [lo + d, hi + d] });
+    const lo = Math.max(wake, wake - d + 1440 * k), hi = Math.min(sleep, sleep - d + 1440 * k);
+    if (hi - lo >= least) out.push({ a: [lo, hi], b: [lo + d, hi + d] });
   }
   return out; // a later turn starts later, so the pieces come in order
 }
@@ -518,6 +518,22 @@ export function callWords(a, b, ms) {
   const A = short(a.label), B = short(b.label);
   const w = callWindows(d).map((c) => `${clockSpan(c.a)} in ${A} is ${clockSpan(c.b)} in ${B}`);
   return `To call at a decent hour (8${NB}AM to 10${NB}PM in both): ${w.join('; or ')}.`;
+}
+
+// When a work call fits 9 to 5 in both towns (2026-12-12). Two 8 h days overlap only within 8 h
+// of each other, and then in one piece; any overlap is said, even half an hour. When that piece
+// falls on the other town's next day, a Friday afternoon here is its Saturday, so the week shrinks.
+export const WORK_START = 9 * 60, WORK_END = 17 * 60;
+export function workWords(a, b, ms) {
+  const d = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
+  if (!(d % 1440)) return '';
+  const A = short(a.label), B = short(b.label), head = `Working hours (9${NB}to${NB}5 in both)`;
+  const w = callWindows(d, WORK_START, WORK_END, 1)[0];
+  if (!w) return `${head} never overlap: 9${NB}AM in ${B} is ${clockAt(WORK_START - d)} in ${A}, and 9${NB}AM in ${A} is ${clockAt(WORK_START + d)} in ${B}.`;
+  const turn = Math.floor(w.b[0] / 1440);
+  const week = turn > 0 ? ` the next day in ${B}, so only Monday to Thursday in ${A}`
+    : turn < 0 ? ` the day before in ${B}, so only Tuesday to Friday in ${A}` : ` in ${B}`;
+  return `${head} overlap ${clockSpan(w.a)} in ${A}, which is ${clockSpan(w.b)}${week}.`;
 }
 
 // The clock in a zone: { time: "9:41 AM", day: "Tue" }.
