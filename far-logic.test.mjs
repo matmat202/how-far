@@ -532,9 +532,27 @@ eq('"wellington, new" finds the capital', L.placeLabel(L.matchPlaces(shipped.pla
   eq('fewest slips first, then size', L.matchPlaces(rows, 'qwerty').map((p) => p[0]), ['Qwe Rty', 'Qwertz', 'Qwerta']);
   eq('fewest slips first, other input order', L.matchPlaces([rows[1], rows[2], rows[0]], 'qwerty').map((p) => p[0]), ['Qwe Rty', 'Qwerta', 'Qwertz']);
   eq('the limit holds for guesses', L.matchPlaces(rows, 'qwerty', 2).length, 2);
+  // Two boundaries of nearMiss, neither reachable from the shipped list without luck:
+  //   (a) the slip budget itself. Nine letters and up get TWO slips, not three: 'qwertyuxyz' is
+  //       three from 'Qwertyuiop' and must stay unoffered, while 'qwertyuixz' is two and is.
+  //   (b) the length cut-off `n.length < head.length - k`, which drops a name too short to be
+  //       within k of the query. 'Qwert' is exactly head.length - k (6 - 1) long and is one
+  //       deletion from 'qwertz', so it is the shortest name still worth offering: at `<=` it
+  //       would be dropped, and a five-letter town would silently stop being guessable.
+  const budget = [['Qwertyuiop', '', 'X', 0, 0, 9, 0], ['Qwert', '', 'X', 0, 0, 8, 0]];
+  eq('ten letters still get two slips, not three', [L.matchPlaces(budget, 'qwertyuixz').map((p) => p[0]),
+    L.matchPlaces(budget, 'qwertyuxyz').map((p) => p[0])], [['Qwertyuiop'], []]);
+  eq('a name exactly head.length - k long is still offered', L.matchPlaces(budget, 'qwertz').map((p) => p[0]),
+    ['Qwertyuiop', 'Qwert']);
   // slips: to the closest START of the name, a swap is one slip, and past k it stops at k + 1.
   eq('slips', [L.slips('tokoy', 'tokyo', 2), L.slips('chicgo', 'chicago', 2), L.slips('amst', 'amsterdam', 2),
     L.slips('abc', 'xyz', 1), L.slips('abcd', 'xbcd', 2), L.slips('ab', 'ba', 0), L.slips('', 'abc', 1)], [1, 1, 0, 2, 1, 1, 0]);
+  // A swap of the FIRST two letters, where nothing shorter is closer. 'ab'/'ba' above looks like
+  // this case but is not: slips returns the edits to the closest START of the name, and 'ab' is
+  // one deletion from the prefix 'b', so it answers 1 whether the transposition clause runs or
+  // not. Here every prefix of 'bacdef' shorter than the whole is further away, so only the swap
+  // gives 1 -- which is what makes the clause's own i > 1 and j > 1 observable.
+  eq('slips: a swap of the first two letters is one slip', L.slips('abcdef', 'bacdef', 2), 1);
 }
 
 // --- the region without a comma, US state codes, short country names ---------------------
