@@ -398,7 +398,10 @@ eq('work: Kolkata -> New York never meet', W({ label: 'Kolkata', tz: 'Asia/Kolka
 eq('work: past a day, Auckland -> Honolulu', W({ label: 'Auckland', tz: 'Pacific/Auckland' }, { label: 'Honolulu', tz: 'Pacific/Honolulu' }, dec12),
   'Working hours (9 to 5 in both) overlap 9 AM–4 PM in Auckland, which is 10 AM–5 PM the day before in Honolulu, so only Tuesday to Friday in Auckland.');
 eq('work: the same zone says nothing', L.workWords(pa, sf, oct27), '');
-eq('work: a full turn (Pago Pago -> Apia) says nothing', L.workWords(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27), '');
+// A full turn is NOT nothing (land-review of e07dbae93, reversing this line's old ''): the
+// clocks match, but Pago Pago's Friday is Apia's Saturday, the purest date-line weekday cut.
+eq('work: a full turn (Pago Pago -> Apia) still loses a weekday', W(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27),
+  'Working hours (9 to 5 in both) overlap 9 AM–5 PM in Pago Pago, which is 9 AM–5 PM the next day in Apia, so only Monday to Thursday in Pago Pago.');
 eq('work: a 7 h 59 min gap leaves one minute', L.callWindows(479, L.WORK_START, L.WORK_END, 1).map((c) => c.a), [[540, 541]]);
 eq('work: an 8 h gap leaves none', L.callWindows(480, L.WORK_START, L.WORK_END, 1), []);
 // Three facts about the shipped zone table are what make callWindows' choices safe, and on

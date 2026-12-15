@@ -526,7 +526,10 @@ export function callWords(a, b, ms) {
 export const WORK_START = 9 * 60, WORK_END = 17 * 60;
 export function workWords(a, b, ms) {
   const d = offsetMin(b.tz, ms) - offsetMin(a.tz, ms);
-  if (!(d % 1440)) return '';
+  // Only a ZERO gap has nothing to say. 24 h apart (Pago Pago and Apia, across the date
+  // line) the hours overlap all day, but on the other town's next day, so the week shrinks
+  // -- the very case this line exists for. `!(d % 1440)` hid it (land-review, e07dbae93).
+  if (!d) return '';
   const A = short(a.label), B = short(b.label), head = `Working hours (9${NB}to${NB}5 in both)`;
   const w = callWindows(d, WORK_START, WORK_END, 1)[0];
   if (!w) return `${head} never overlap: 9${NB}AM in ${B} is ${clockAt(WORK_START - d)} in ${A}, and 9${NB}AM in ${A} is ${clockAt(WORK_START + d)} in ${B}.`;
