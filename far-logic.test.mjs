@@ -401,6 +401,44 @@ eq('work: the same zone says nothing', L.workWords(pa, sf, oct27), '');
 eq('work: a full turn (Pago Pago -> Apia) says nothing', L.workWords(find('Pago Pago, Eastern District, American Samoa'), find('Apia, Tuamasaga, Samoa'), oct27), '');
 eq('work: a 7 h 59 min gap leaves one minute', L.callWindows(479, L.WORK_START, L.WORK_END, 1).map((c) => c.a), [[540, 541]]);
 eq('work: an 8 h gap leaves none', L.callWindows(480, L.WORK_START, L.WORK_END, 1), []);
+// Three facts about the shipped zone table are what make callWindows' choices safe, and on
+// 2026-12-14 nothing asserted any of them: the mutants `least: 1 -> 2` and `k = -1 -> -2`
+// / `k <= 1 -> 2` all survived, with the equivalence sweep blind to the whole function.
+// They are equivalent, but only because of the data -- so the data is what gets asserted.
+{
+  const ms = [Date.UTC(2026, 0, 15), Date.UTC(2026, 6, 15), Date.UTC(2027, 2, 14, 10)];
+  const offs = ms.map((t) => shipped.zones.map((z) => L.offsetMin(z, t)));
+  // (a) Every offset is a whole quarter of an hour, so a work overlap is a multiple of 15
+  // minutes and never the 1 minute workWords asks callWindows to keep. `least` may be any
+  // of 1..15 without changing an answer; the test above pins the raw function at 479.
+  // The count is asserted with it: an empty zone table would pass the filter vacuously.
+  eq('zones: every shipped offset is a multiple of 15 min', [offs.flat().filter((o) => o % 15 !== 0), offs.flat().length === shipped.zones.length * 3, shipped.zones.length > 300], [[], true, true]);
+  const widths = new Set();
+  for (const row of offs.slice(0, 2)) { const u = [...new Set(row)];
+    for (const a of u) for (const b of u) { const w = L.callWindows(b - a, L.WORK_START, L.WORK_END, 1)[0]; if (w) widths.add(w.a[1] - w.a[0]); } }
+  eq('work: the smallest overlap two real zones can have is 15 min, not 1', Math.min(...widths), 15);
+  // (b) No two shipped zones are further apart than one turn of the day, so the k loop
+  // never needs a second turn. A second turn first adds a window at 2,100 min (35 h).
+  const gaps = offs.map((row) => Math.max(...row) - Math.min(...row));
+  ok(`call: no two shipped zones are more than 24 h apart (worst ${Math.max(...gaps)} min)`, Math.max(...gaps) <= 1440, Math.max(...gaps));
+  const twoTurns = (d) => { const lo = Math.max(L.WAKE, L.WAKE - d + 2880), hi = Math.min(L.SLEEP, L.SLEEP - d + 2880); return hi - lo >= L.MIN_CALL; };
+  eq('call: a second turn of the day first matters at 35 h, far past any real gap', [twoTurns(2099), twoTurns(2100)], [false, true]);
+  // ...and the loop must not take that second turn. Asserted THROUGH callWindows, not by the
+  // arithmetic above: with the sweep taught these lines (2026-12-14) `k = -1 -> -2` and
+  // `k <= 1 -> 2` both read DIFFERS, so they are killable rather than merely acceptable.
+  // At 35 h each mutant invents a second window; the real function offers exactly one.
+  eq('call: 35 h ahead gets one window, not a second turn', L.callWindows(2100).map((c) => [c.a, c.b]), [[[480, 660], [2580, 2760]]]);
+  eq('call: 35 h behind likewise', L.callWindows(-2100).map((c) => [c.a, c.b]), [[[1140, 1320], [-960, -780]]]);
+  // (c) A work window is always inside ONE day on the far clock, so workWords may read its
+  // turn from either end of w.b. If callWindows ever let one straddle midnight there, the
+  // "next day" / "day before" wording would depend on which end it read, and this reds.
+  let straddle = 0, seen = 0;
+  for (let d = -1600; d <= 1600; d += 5) for (const w of L.callWindows(d, L.WORK_START, L.WORK_END, 1)) {
+    seen++; if (Math.floor(w.b[0] / 1440) !== Math.floor(w.b[1] / 1440)) straddle++; }
+  // `seen` is asserted exactly: a zero straddle count over a loop that ran zero windows is
+  // vacuous, and 447 is what this sweep produces (measured 2026-12-14).
+  eq('work: no overlap straddles midnight on the far clock, so either end gives the turn', [straddle, seen], [0, 447]);
+}
 const chi = L.jetLag(ny, { label: 'Chicago', tz: 'America/Chicago' }, nov2);
 eq('one zone: shifts, but no days either way', [chi.shift, chi.days, chi.back], [-60, 0, 0]);
 // Tehran is UTC+3:30 all year: 3.5 h east at 1 h a day rounds to 4 days, not 3.
